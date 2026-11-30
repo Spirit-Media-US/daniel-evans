@@ -201,3 +201,40 @@ export const articlesHub = defineType({
 		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
 	],
 });
+
+// Business: /business/ (singleton). From Daniel's Kingdom Business, General Information,
+// Coaching (his lines only) and businessman pages; seed build-notes/business-page.json.
+export const businessPage = defineType({
+	name: 'businessPage',
+	title: 'Business page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'term', title: 'Target search term', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening (first two sentences)', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'heading', type: 'string' },
+				{ name: 'paragraphs', type: 'array', of: [{ type: 'text', rows: 3 }] },
+				{ name: 'resources', type: 'array', of: [{ type: 'object', fields: [{ name: 'name', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }] },
+				{ name: 'quote', type: 'text', rows: 2 },
+				{ name: 'quoteBy', type: 'string' },
+			] }],
+		}),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});

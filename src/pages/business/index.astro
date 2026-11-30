@@ -1,0 +1,72 @@
+---
+// Business: /business/. Target term (scope 5c): kingdom business; christian business beside it.
+// Copy: Sanity businessPage, from Daniel's own Kingdom Business, General Information, Coaching
+// (his lines only) and businessman pages (build-notes/business-page.json). Third-party writers,
+// certifications and outside links stay out; resources are named, not linked (Daniel question 15).
+import Layout from '../../layouts/Layout.astro';
+import { getDoc } from '../../lib/content';
+
+const p = await getDoc('businessPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/business/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, about: { '@type': 'Thing', name: 'Kingdom business' }, author: { '@id': `${site}/#person` },
+		significantLink: p.cards.map((c: any) => `${site}${c.href}`) },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Business', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Business</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+          <div class="btn-row"><a class="btn btn-buy" href="/speaking/">Coaching and speaking</a><a class="btn btn-line" href="/articles/kingdom-business-marketplace/">Read his article</a></div>
+        </div>
+      </div>
+    </section>
+
+    {p.sections.map((sec: any, i: number) => (
+      <section class={`section ${i % 2 ? '' : 'tint'}`} aria-labelledby={`s${i}`}>
+        <div class="wrap measure">
+          <h2 id={`s${i}`}>{sec.heading}</h2>
+          {(sec.paragraphs || []).map((x: string) => <p>{x}</p>)}
+          {sec.resources && <ul class="ladder">{sec.resources.map((r: any) => <li><b>{r.name}</b>. {r.text}</li>)}</ul>}
+          {sec.quote && <blockquote class="quote">{sec.quote}<cite>{sec.quoteBy}</cite></blockquote>}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" aria-labelledby="read-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Read more</p><h2 id="read-h">Daniel's writing on work, money and leading</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Kingdom business questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+
+    <section class="section signup" aria-labelledby="next-h">
+      <div class="wrap grid-2">
+        <div><h2 id="next-h">Train your team</h2><p>One-on-one coaching, small groups, seminars with workshops, or a keynote for your staff.</p></div>
+        <div class="btn-row" style="align-self:center"><a class="btn btn-buy" href="/speaking/">Invite Daniel</a><a class="btn btn-line" style="color:#fff" href="/about/">About Daniel</a></div>
+      </div>
+    </section>
+  </main>
+</Layout>
