@@ -146,6 +146,50 @@ export const article = defineType({
 		}),
 	],
 });
+// Bible study: /bible-study/ (key "hub"), /bible-study/one-year/, /bible-study/promises/.
+// Intro text and the 24 monthly calendars are Daniel's (seeded from his old pages and PDFs).
+export const bibleStudyPage = defineType({
+	name: 'bibleStudyPage',
+	title: 'Bible study pages',
+	type: 'document',
+	fields: [
+		defineField({ name: 'key', type: 'string', options: { list: ['hub', 'one-year', 'promises'] }, validation: (r) => r.required() }),
+		defineField({ name: 'path', type: 'string', readOnly: true }),
+		defineField({ name: 'term', title: 'Target search term', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening (our summary)', type: 'text', rows: 3 }),
+		defineField({
+			name: 'blocks',
+			title: 'Daniel’s text',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'type', type: 'string' },
+				{ name: 'paras', type: 'array', of: [{ type: 'text', rows: 3 }] },
+				{ name: 'verses', type: 'array', of: [{ type: 'object', fields: [{ name: 'ref', type: 'string' }, { name: 'version', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }] },
+			] }],
+		}),
+		defineField({ name: 'calendarNote', type: 'text', rows: 2 }),
+		defineField({
+			name: 'months',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'name', type: 'string' },
+				{ name: 'days', type: 'array', of: [{ type: 'object', fields: [
+					{ name: 'day', type: 'number' },
+					{ name: 'refs', type: 'array', of: [{ type: 'object', fields: [{ name: 'ref', type: 'string' }, { name: 'ok', type: 'boolean' }, { name: 'text', type: 'text', rows: 2 }] }] },
+				] }] },
+			] }],
+		}),
+		defineField({ name: 'notices', type: 'array', of: [{ type: 'string' }] }),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+	],
+});
 export const articlesHub = defineType({
 	name: 'articlesHub',
 	title: 'Articles page',

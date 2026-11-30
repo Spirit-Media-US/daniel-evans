@@ -1,0 +1,90 @@
+---
+// /bible-study/one-year/ (term: daily bible reading 33,100; bible in a year 22,200 beside it) and
+// /bible-study/promises/ (term: gods promises 18,100). Volumes already on file (DataForSEO).
+// The day lists are Daniel's 24 monthly calendar PDFs, parsed into page text by content-seed.py.
+// References are shown as printed (book-name spelling normalised only); promise verse text is the
+// public-domain KJV, only where the reference resolves. Ministry address/email on the PDFs left out.
+import Layout from '../../layouts/Layout.astro';
+import { getBibleStudyPage } from '../../lib/content';
+
+export function getStaticPaths() {
+	return ['one-year', 'promises'].map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const p = await getBibleStudyPage(slug);
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/bible-study/${slug}/`;
+const isPlan = slug === 'one-year';
+const crumb = isPlan ? 'Read the Bible in one year' : "God's promises";
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: p.h1, description: p.metaDescription, author: { '@id': `${site}/#person` },
+		about: { '@type': 'Thing', name: isPlan ? 'Bible reading plan' : "God's promises in the Bible" }, inLanguage: 'en-US' },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Bible study', item: `${site}/bible-study/` },
+		{ '@type': 'ListItem', position: 3, name: crumb, item: url },
+	] },
+];
+const other = isPlan ? { href: '/bible-study/promises/', label: "God's promises for every day" } : { href: '/bible-study/one-year/', label: 'Read the Bible in one year' };
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/bible-study/">Bible study</a></li><li aria-current="page">{crumb}</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Bible study</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-h">
+      <div class="wrap measure">
+        <h2 id="how-h">{isPlan ? 'How to use the plan' : 'How to use the promises'}</h2>
+        {p.blocks.map((b: any) => b.paras.map((x: string) => <p>{x}</p>))}
+        {p.calendarNote && <p class="source-note">{p.calendarNote}</p>}
+        <p class="byline-end">Daniel W. Evans</p>
+        {!isPlan && <p class="notice">Verse text: King James Version (public domain). Daniel's list gives the references; open your own Bible to read them in another version.</p>}
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="months-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">By month</p><h2 id="months-h">{isPlan ? 'The readings, day by day' : 'A promise for each day'}</h2><p>Open a month to see its days.</p></div>
+        <div class="months">
+          {p.months.map((m: any) => (
+            <details class="month" id={m.name.toLowerCase()}>
+              <summary>{m.name}</summary>
+              {isPlan ? (
+                <ol class="plan-days">
+                  {m.days.map((d: any) => (
+                    <li><b><span class="sr-only">{m.name} </span>{d.day}</b><span class="reads">{d.refs.map((r: any) => <span>{r.ref}</span>)}</span></li>
+                  ))}
+                </ol>
+              ) : (
+                <ol class="promise-days">
+                  {m.days.map((d: any) => (
+                    <li><b><span class="sr-only">{m.name} </span>{d.day}</b><div>{d.refs.map((r: any) => (<><strong>{r.ref}</strong>{r.ok && r.text && <p>{r.text}</p>}</>))}</div></li>
+                  ))}
+                </ol>
+              )}
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">More</p><h2 id="more-h">Keep studying</h2></div>
+        <ul class="rel-list">
+          <li><a class="rel" href={other.href}><span><b>{other.label}</b><small>Bible study</small></span></a></li>
+          <li><a class="rel" href="/fasting/"><span><b>Prayer and fasting</b><small>Daniel's teaching</small></span></a></li>
+          <li><a class="rel" href="/articles/"><span><b>Articles</b><small>By Daniel W. Evans</small></span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>

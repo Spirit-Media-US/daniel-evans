@@ -52,6 +52,13 @@ export async function getFastingPage(key: string) {
 export async function getArticles() {
 	return sanityClient.fetch(`*[_type == "article"] | order(slug.current asc)`);
 }
+/** Bible study pages (Sanity `bibleStudyPage`), keyed hub | one-year | promises. */
+export async function getBibleStudyPage(key: string) {
+	return sanityClient.fetch(`*[_type == "bibleStudyPage" && key == $key][0]`, { key });
+}
+/** Lockman credit line, word for word as printed on the Your Time copyright page. */
+export const AMP_NOTICE =
+	'Scripture references marked “AMP” are taken from The Amplified Bible, Old Testament, Copyright © 1965, 1987 by the Zondervan Corporation and The Amplified New Testament, Copyright © 1958, 1987 by The Lockman Foundation. Used by permission. All rights reserved.';
 export const GROUPS: Record<string, string> = {
 	fasting: 'Prayer and fasting guides',
 	giving: 'Extraordinary Giving',

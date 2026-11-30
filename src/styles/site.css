@@ -311,3 +311,18 @@ li.ed:hover{border-color:var(--line)}
 .scriptures b{display:block;font-family:var(--head);color:var(--ink);font-size:.95rem}
 .byline-end{font-family:var(--head);font-weight:700;color:var(--ink)}
 .notice{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* bible study calendars */
+.months{display:grid;gap:10px;max-width:900px}
+.month{background:#fff;border:1px solid var(--line);border-radius:12px}
+.month summary{cursor:pointer;list-style:none;padding:14px 48px 14px 18px;min-height:48px;font-family:var(--head);font-weight:800;font-size:1.15rem;color:var(--ink);position:relative}
+.month summary::-webkit-details-marker{display:none}
+.month summary::after{content:"+";position:absolute;right:18px;top:10px;font-size:1.5rem;color:var(--jade)}
+.month[open] summary::after{content:"\2212"}
+.plan-days,.promise-days{list-style:none;margin:0;padding:0 18px 16px;display:grid;gap:8px}
+.plan-days li,.promise-days li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding-top:8px;border-top:1px solid var(--line)}
+.plan-days b,.promise-days b{font-family:var(--head);color:var(--jade);font-size:1.05rem}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+@media (min-width:700px){.reads{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.promise-days strong{font-family:var(--head);color:var(--ink)}
+.promise-days p{margin:2px 0 0;line-height:1.5}

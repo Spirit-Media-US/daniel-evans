@@ -8,7 +8,7 @@
 // components/TitlePage.astro: no price, no outside buy link (Kevin 80a/80c).
 import Layout from '../../layouts/Layout.astro';
 import TitlePage from '../../components/TitlePage.astro';
-import { getBook, getEditions, getTitles, img, money } from '../../lib/content';
+import { AMP_NOTICE, getBook, getEditions, getTitles, img, money } from '../../lib/content';
 
 export async function getStaticPaths() {
 	const eds = await getEditions();
@@ -20,6 +20,9 @@ export async function getStaticPaths() {
 }
 
 const { kind, key } = Astro.props as { kind: 'edition' | 'title'; key: string };
+// Lockman credit line (lib/content.ts AMP_NOTICE, word for word from the Your Time copyright page,
+// projects/your-time-*/specsheet/booktext.txt lines 19-25). Shown only on a page that quotes AMPC.
+const AMPC_NOTICE = AMP_NOTICE;
 const isTitle = kind === 'title';
 const editions = await getEditions();
 const e: any = isTitle ? { cover: null, faqs: [], h1: '', label: '', reasons: [], giftBody: [] } : editions.find((x: any) => x.key === key);
@@ -103,6 +106,7 @@ const jsonLd = isTitle ? [] : [
           {e.reasons.map((r: any, i: number) => (<div class="card"><span class="num">{i + 1}</span><h3>{r.heading}</h3><p>{r.body}</p><p class="form-note">Chapter: {r.chapter}</p></div>))}
         </div>
         <p style="margin-top:24px">Same text in every edition. See <a href="/books/your-time/#inside">the nine chapters</a> and <a href="/books/your-time/#sample">sample pages</a>.</p>
+        {e.reasons.some((r: any) => /\bAMPC\b/.test(r.body)) && <p class="notice">{AMPC_NOTICE}</p>}
       </div>
     </section>
 
