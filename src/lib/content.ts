@@ -48,6 +48,10 @@ export async function getTitles() {
 export async function getFastingPage(key: string) {
 	return sanityClient.fetch(`*[_type == "fastingPage" && key == $key][0]`, { key });
 }
+/** Daniel's own articles (Sanity `article`), body verbatim from his earlier site. */
+export async function getArticles() {
+	return sanityClient.fetch(`*[_type == "article"] | order(slug.current asc)`);
+}
 export const GROUPS: Record<string, string> = {
 	fasting: 'Prayer and fasting guides',
 	giving: 'Extraordinary Giving',

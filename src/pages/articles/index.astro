@@ -1,0 +1,45 @@
+---
+// Articles hub: /articles/. Daniel's own articles only (third-party writers, testimonies
+// and the old archive stay out). Plus a pointer to his fasting teaching.
+import Layout from '../../layouts/Layout.astro';
+import { getArticles, getDoc } from '../../lib/content';
+
+const hub = await getDoc('articlesHub');
+const all = await getArticles();
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/articles/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, name: hub.h1, url, description: hub.metaDescription, author: { '@id': `${site}/#person` },
+		mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.map((a: any, i: number) => ({ '@type': 'ListItem', position: i + 1, name: a.h1, url: `${site}/articles/${a.slug.current}/` })) } },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Articles', item: url },
+	] },
+];
+---
+<Layout title={hub.seoTitle} description={hub.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Articles</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Articles</p>
+          <h1>{hub.h1}</h1>
+          <p class="lead">{hub.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="list-h">
+      <div class="wrap">
+        <h2 id="list-h" class="sr-only">All articles</h2>
+        <ul class="grid-2 fast-cards">
+          {all.map((a: any) => (
+            <li><a class="card fast-card" href={`/articles/${a.slug.current}/`}><b>{a.h1}</b><span>{a.directAnswer}</span><small>{Math.max(1, Math.round(a.words / 230))} min read</small></a></li>
+          ))}
+        </ul>
+        <p style="margin-top:28px">Daniel also teaches on prayer and fasting: <a href="/fasting/">start here</a>, or read <a href="/fasting/faq/">23 fasting questions answered</a>.</p>
+      </div>
+    </section>
+  </main>
+</Layout>

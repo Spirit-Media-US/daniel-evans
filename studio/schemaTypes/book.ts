@@ -112,3 +112,48 @@ export const fastingPage = defineType({
 		defineField({ name: 'next', type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'label', type: 'string' }] }),
 	],
 });
+
+// Articles: /articles/<slug>/. Daniel's own articles, moved as he wrote them (body
+// seeded verbatim from the old-site text). Our words: title tags, meta, "In short".
+export const article = defineType({
+	name: 'article',
+	title: 'Articles',
+	type: 'document',
+	fields: [
+		defineField({ name: 'slug', type: 'slug', validation: (r) => r.required() }),
+		defineField({ name: 'term', title: 'Target search term', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'h1', title: 'Title (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'In short (our summary)', type: 'text', rows: 3 }),
+		defineField({ name: 'sourceNote', type: 'string' }),
+		defineField({
+			name: 'blocks',
+			title: 'Body (Daniel’s words)',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'type', type: 'string', options: { list: ['p', 'questions', 'scriptures'] } },
+				{ name: 'paras', type: 'array', of: [{ type: 'text', rows: 4 }] },
+				{ name: 'verses', type: 'array', of: [{ type: 'object', fields: [{ name: 'ref', type: 'string' }, { name: 'version', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }] },
+			] }],
+		}),
+		defineField({ name: 'words', type: 'number', readOnly: true }),
+		defineField({ name: 'notices', title: 'Bible copyright notices', type: 'array', of: [{ type: 'text', rows: 2 }] }),
+		defineField({
+			name: 'related',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'small', type: 'string' }] }],
+		}),
+	],
+});
+export const articlesHub = defineType({
+	name: 'articlesHub',
+	title: 'Articles page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+	],
+});

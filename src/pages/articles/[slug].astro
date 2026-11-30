@@ -1,0 +1,69 @@
+---
+// Article pages: /articles/<slug>/. Daniel's own articles, moved as he wrote them:
+// the body is seeded verbatim from his earlier site (build-notes/articles-pages.json +
+// content-seed.py). Our words: title tags, meta and the labelled "In short" summary.
+// No datePublished: neither source page carries a date, so none is claimed.
+import Layout from '../../layouts/Layout.astro';
+import { getArticles } from '../../lib/content';
+
+export async function getStaticPaths() {
+	const all = await getArticles();
+	return all.map((a: any) => ({ params: { slug: a.slug.current }, props: { a } }));
+}
+const { a } = Astro.props as { a: any };
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/articles/${a.slug.current}/`;
+const minutes = Math.max(1, Math.round(a.words / 230));
+const person = { '@id': `${site}/#person` };
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, url, headline: a.h1, description: a.metaDescription, author: person, publisher: person,
+		wordCount: a.words, inLanguage: 'en-US', mainEntityOfPage: url, isPartOf: { '@type': 'CollectionPage', '@id': `${site}/articles/#page` }, about: { '@type': 'Thing', name: a.term } },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Articles', item: `${site}/articles/` },
+		{ '@type': 'ListItem', position: 3, name: a.h1, item: url },
+	] },
+];
+---
+<Layout title={a.seoTitle} description={a.metaDescription} ogType="article" jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/articles/">Articles</a></li><li aria-current="page">{a.h1}</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Article</p>
+          <h1>{a.h1}</h1>
+          <p class="byline">By Daniel W. Evans &middot; {minutes} min read</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Article">
+      <div class="wrap measure article-body">
+        <div class="card in-short"><h2>In short</h2><p>{a.directAnswer}</p></div>
+        <p class="source-note">{a.sourceNote}</p>
+        {a.blocks.map((b: any) =>
+          b.type === 'questions' ? (
+            <ul class="ticks">{b.paras.map((x: string) => <li>{x}</li>)}</ul>
+          ) : b.type === 'scriptures' ? (
+            <ul class="scriptures">{b.verses.map((v: any) => <li><b>{v.ref} ({v.version})</b><span>{v.text}</span></li>)}</ul>
+          ) : (
+            b.paras.map((x: string) => <p>{x}</p>)
+          )
+        )}
+        <p class="byline-end">Daniel W. Evans</p>
+        {(a.notices || []).map((n: string) => <p class="notice">{n}</p>)}
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="rel-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Related</p><h2 id="rel-h">Read next</h2></div>
+        <ul class="rel-list">
+          {a.related.map((r: any) => (<li><a class="rel" href={r.href}><span><b>{r.title}</b><small>{r.small}</small></span></a></li>))}
+        </ul>
+        <p style="margin-top:20px"><a href="/articles/">All articles</a> &middot; <a href="/about/">About Daniel</a></p>
+      </div>
+    </section>
+  </main>
+</Layout>
