@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getDoc, getSettings, img } from '../../lib/content';
+
+const a = await getDoc('aboutPage');
+const s = await getSettings();
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/about/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${url}#page`, name: a.title, url, description: a.metaDescription, mainEntity: { '@id': `${site}/#person` } },
+	{ '@context': 'https://schema.org', '@type': 'Person', '@id': `${site}/#person`, name: 'Daniel W. Evans', alternateName: 'Danny Evans', image: img(s.portrait, 400, 85), description: a.lead, jobTitle: 'Author, businessman and minister', worksFor: { '@type': 'Organization', name: 'Divine Touch, Inc.' }, homeLocation: { '@type': 'Place', name: 'Raleigh/Durham area, North Carolina' } },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'About', item: url },
+	] },
+];
+---
+<Layout title="About Daniel W. Evans | Author, Businessman and Minister" description={a.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
+        <div class="person">
+          <img class="portrait" src={img(s.portrait, 280, 82)} width="140" height="168" alt={s.portrait.alt} fetchpriority="high" loading="eager" decoding="async" />
+          <div class="measure">
+            <p class="eyebrow">{s.motto}</p>
+            <h1>{a.title}</h1>
+            <p class="lead">{a.lead}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="dates">
+      <div class="wrap">
+        <h2 id="dates">Dates that shaped his work</h2>
+        <ul class="facts">{a.facts.map((f: any) => <li><b>{f.year}</b>{f.text}</li>)}</ul>
+      </div>
+    </section>
+
+    {a.sections.map((sec: any, i: number) => (
+      <section class={`section ${i % 2 ? 'tint' : ''}`} aria-labelledby={`s${i}`}>
+        <div class="wrap measure">
+          <h2 id={`s${i}`}>{sec.heading}</h2>
+          {sec.paragraphs.map((p: string) => <p>{p}</p>)}
+          {sec.heading === 'The author' && (
+            <>
+              <blockquote class="quote">{a.quote}<cite>Daniel W. Evans</cite></blockquote>
+              <p style="margin-top:20px">His newest book is <a href="/books/your-time/">Your Time</a>, a short Christian book on spending your hours well.</p>
+            </>
+          )}
+        </div>
+      </section>
+    ))}
+
+    <section class="section signup" aria-labelledby="next">
+      <div class="wrap grid-2">
+        <div><h2 id="next">Invite Daniel to speak</h2><p>Churches, conferences and business groups book him on time, leadership, giving, and prayer and fasting.</p></div>
+        <div class="btn-row" style="align-self:center"><a class="btn btn-buy" href="/speaking/">Speaking topics</a><a class="btn btn-line" style="color:#fff" href="/books/your-time/">Read about Your Time</a></div>
+      </div>
+    </section>
+  </main>
+</Layout>

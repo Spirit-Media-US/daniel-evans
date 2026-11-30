@@ -1,52 +1,37 @@
-# Spirit Media Template
+# Daniel W. Evans
 
-> **CLAUDE.md belongs in version control — NEVER add it to .gitignore. This file is the shared source of truth for all developers and all Claude Code sessions.**
+> CLAUDE.md belongs in version control — NEVER add it to .gitignore.
 
-This site: Spirit Media Template | Repo: github.com/Spirit-Media-US/spirit-media-template | Domain: TBD | Sanity ID: TBD
+This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Domain: none yet (old site danielevans.org, untouched) | Sanity ID: 5l3ogc0s
 
-**Migration protocol:** /home/deploy/bin/tools-api/pipelines/migration/CLAUDE.md
+**Pipeline:** /home/deploy/bin/tools-api/pipelines/newsite/CLAUDE.md
+**Brief:** /home/deploy/claude-config/jobs/briefs/daniel-evans-site-build-20261130.md
+**Project files:** /home/deploy/projects/daniel-evans-site/ (extraction, disposition.csv, build-notes/)
 
-## Dev Commands
+## Dev
+- `npm run dev` (port 4332) · `npm run build` -> dist/
+- Dev preview: https://dev.daniel-evans.pages.dev (`git pushd origin dev`)
+- Studio: embedded at /studio/ (static build; never `sanity deploy`)
 
-- `npm run dev` -- local preview
-- `npm run build` -- production build to dist/
+## Site-specific deviations
+- **PRE-LAUNCH NOINDEX:** `public/_headers` sends `X-Robots-Tag: noindex, nofollow` and Layout emits meta robots noindex on every page. Remove both only on Kevin's launch approval.
+- **CF Pages production deploys are DISABLED** (`production_deployments_enabled:false`) — main builds nothing until launch.
+- **Prices/ISBNs are never typed:** `scripts/fetch-store-editions.mjs` reads them from the SMP store pages at build (fails the build if any edition loses price or ISBN). The base Your Time edition has no ISBN/price → no Offer for it.
+- **All CSS is inlined** from `src/styles/site.css` via Layout (no Tailwind utilities used), so there is no late stylesheet and no CSS layout shift.
+- Sanity → CF rebuild webhook NOT set (it targets main; add at launch).
+- Mock-up F belongs to another company (Venue): feeling only, nothing copied.
 
-## Mandatory -- Before Starting Work
-Always start Claude sessions from inside this directory:
-```
-cd /srv/sites/spirit-media-template && claude
-```
-Running Claude from ~/ or ~/Sites/ bypasses this project's CLAUDE.md. A pre-edit hook enforces this, but following the workflow prevents warnings and ensures all project rules are loaded.
+## Sanity Content Audit (slice 1)
+| Content | Where |
+|---|---|
+| Name, role line, motto, home intro, short about/speaking, sign-up text, portrait | `siteSettings` |
+| Book copy, cover, helps, chapters, sample pages | `book` (your-time) |
+| 15 gift editions: label, group, order, cover | `edition` (price/ISBN from store at build) |
+| FAQs (Your Time, Speaking) | `faq` |
+| Speaking topics | `speakingTopic` |
+| About story, dated facts, quote | `aboutPage` |
+| Speaking direct answer, formats, audiences, places, sermon titles | `speakingPage` |
+| Nav, footer, layout, JSON-LD | static |
 
-Then run: `git checkout dev && git pull origin dev`
-
-## Stack
-
-- Astro 5 + Tailwind CSS v4
-- Sanity Studio (to be configured per new site)
-
-## Purpose
-
-This is the **template repo** used as the starting point for all new SMP client sites. It contains the standard Astro + Tailwind + Sanity scaffold with Lefthook hooks, Biome config, and .gitignore pre-configured.
-
-When creating a new site, clone this template and customize the CLAUDE.md with the site-specific details (domain, Sanity ID, port, etc.).
-
-## Status -- as of 2026-04-08
-
-### Completed
-- Astro 5 + Tailwind v4 scaffold
-- Lefthook hooks (block-main-push, large-file blocker, secret scanner)
-- Biome config
-- Standard .gitignore (blocks media, .env, node_modules)
-- Template CLAUDE.md ready for customization
-
-### Still Pending
-- None -- this is a template, not a live site
-
-## Rules
-
-- All work goes to the **dev** branch -- never push directly to main
-- Only merge dev to main when Kevin says "push to main"
-- Every site cloned from this template must have a customized CLAUDE.md
-- public/_headers must include CSP and security headers
-- 404 page should have noindex meta tag
+## Status — 2026-11-30
+First slice (Home, /books/your-time/, /about/, /speaking/, 404) on dev preview, noindex. Seed script for content: /home/deploy/projects/daniel-evans-site/build-notes/content-seed.py.

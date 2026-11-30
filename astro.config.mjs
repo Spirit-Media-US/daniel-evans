@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 // missed configuration is caught in QA (canonical/og:url will render with
 // example.com and grep visibly) instead of shipping silently.
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://example.com',
+  site: process.env.PUBLIC_SITE_URL || 'https://dev.daniel-evans.pages.dev',
   integrations: [sitemap()],
   build: {
     // Trait 6: Astro inlines small stylesheets, externalizes larger ones.
@@ -16,7 +16,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   vite: {
-    server: { allowedHosts: ['preview.spiritmediapublishing.com'] },
+    server: { allowedHosts: ['preview.spiritmediapublishing.com'], port: 4332 },
     plugins: [tailwindcss()],
   },
 });

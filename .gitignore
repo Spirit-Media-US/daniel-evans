@@ -41,3 +41,6 @@ public/studio/
 
 # 100 Club registry — generated at build time by scripts/sync-100club-registry.mjs (from R2); not source
 src/data/100club-sites.json
+
+# generated at build from the SMP store (scripts/fetch-store-editions.mjs)
+src/data/store-editions.json

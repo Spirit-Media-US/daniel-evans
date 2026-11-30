@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getDoc, getTopics, getFaqs } from '../../lib/content';
+
+const p = await getDoc('speakingPage');
+const topics = await getTopics();
+const faqs = await getFaqs('speaking');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/speaking/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, name: 'Christian speaking, teaching and leadership coaching', serviceType: 'Christian speaker', provider: { '@id': `${site}/#person` }, areaServed: 'United States', url, description: p.directAnswer,
+		hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Speaking topics', itemListElement: topics.map((t: any) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.title, description: t.summary } })) } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Speaking', item: url },
+	] },
+];
+---
+<Layout title="Christian Speaker Daniel W. Evans | Book Him to Speak" description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Speaking</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Christian speaker and coach</p>
+          <h1>{p.title}</h1>
+          <p class="lead">{p.directAnswer}</p>
+          <div class="btn-row"><a class="btn btn-buy" href="#ask">Ask about a date</a><a class="btn btn-line" href="#topics">See topics</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topics" aria-labelledby="topics-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Topics</p><h2 id="topics-h">What he speaks on</h2></div>
+        <div class="grid-2">{topics.map((t: any) => <div class="card"><h3>{t.title}</h3><p>{t.summary}</p></div>)}</div>
+        <h3 style="margin-top:36px">Sermon titles</h3>
+        <ul class="pill-list">{p.sermonTitles.map((t: string) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="formats-h">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Formats</p>
+          <h2 id="formats-h">How he serves an event</h2>
+          <div class="grid-2">{p.formats.map((f: any) => <div class="card"><h3>{f.heading}</h3><p>{f.body}</p></div>)}</div>
+        </div>
+        <div>
+          <h3>Who invites him</h3>
+          <ul class="ticks">{p.audiences.map((a: string) => <li>{a}</li>)}</ul>
+          <h3 style="margin-top:24px">Where he has served</h3>
+          <p>{p.places}</p>
+          <p>Read more <a href="/about/">about Daniel</a> or his book <a href="/books/your-time/">Your Time</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ask" aria-labelledby="ask-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Booking</p><h2 id="ask-h">Ask about a date</h2><p>Tell us about your event or coaching request. Daniel's office replies with availability and pricing.</p></div>
+        <form class="form two" action="#" onsubmit="return false" aria-describedby="ask-note" style="max-width:860px">
+          <label>Your name<input name="name" autocomplete="name" disabled /></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" disabled /></label>
+          <label>Church, business or organization<input name="org" autocomplete="organization" disabled /></label>
+          <label>What do you need?
+            <select name="type" disabled><option>Speaking or preaching</option><option>Teaching series</option><option>Workshop</option><option>Coaching</option></select>
+          </label>
+          <label>Dates<input name="dates" disabled placeholder="From and to" /></label>
+          <label>About how many people?<input name="size" inputmode="numeric" disabled /></label>
+          <label class="full">Anything else we should know<textarea name="message" disabled></textarea></label>
+          <div class="full"><button class="btn btn-buy" type="button" disabled>Send request</button></div>
+          <p id="ask-note" class="form-note full">Preview only. Booking requests open when the new site launches; this form does not send anything yet.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Booking questions</h2></div>
+        <div class="faq">{faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>

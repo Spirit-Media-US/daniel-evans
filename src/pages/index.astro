@@ -1,61 +1,136 @@
 ---
-// SMP Site Index — 100 Club hero scaffold.
-// See /home/deploy/claude-config/rules/performance-gate.md for the trait list.
-// Keep this hero pattern intact when wiring real Sanity content:
-//   * srcset (mobile <=800w + desktop), fm=webp&q=80
-//   * Fragment slot=head preload with fetchpriority high
-//   * explicit width / height on the img tag
-//   * no animation hooks on the first hero region
+// Home. Hero = Your Time cover (LCP): srcset 300w/600w webp from Sanity, preloaded
+// via Layout props + fetchpriority="high", explicit width/height, no animation.
 import Layout from '../layouts/Layout.astro';
-import '../styles/global.css';
-// import { sanityClient, urlFor } from '../lib/sanity.ts';
+import { getSettings, getBook, getEditions, getTopics, img, money, minPrice } from '../lib/content';
 
-// const hero = await sanityClient.fetch(`*[_type == "homepage"][0].heroImage`);
-// const heroMobile  = urlFor(hero).width(640).format('webp').quality(80).url();
-// const heroDesktop = urlFor(hero).width(1200).format('webp').quality(80).url();
-const heroMobile  = '/hero-placeholder-640.webp';
-const heroDesktop = '/hero-placeholder-1200.webp';
+const s = await getSettings();
+const book = await getBook('your-time');
+const editions = await getEditions();
+const topics = (await getTopics()).filter((t: any) => t.featured);
+const coverM = img(book.cover, 300);
+const coverD = img(book.cover, 600);
+const groups = ['People', 'Occasions', 'Work and service'].map((g) => ({ name: g, items: editions.filter((e: any) => e.group === g) }));
+const from = money(String(minPrice(editions)));
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
 ---
-
-<Layout title="Site Name — Tagline">
-  <Fragment slot="head">
-    <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
-    <link
-      rel="preload"
-      as="image"
-      href={heroDesktop}
-      imagesrcset={`${heroMobile} 640w, ${heroDesktop} 1200w`}
-      imagesizes="(max-width: 640px) 640px, 1200px"
-      fetchpriority="high"
-    />
-  </Fragment>
-
-  <main>
-    <!-- HERO — first section: NO data-aos, NO reveal wrapper, NO transform-on-mount (Trait 7) -->
-    <section class="hero-section" style="padding: 48px 24px;">
-      <div class="container-site" style="display: grid; gap: 24px; max-width: 1200px; margin: 0 auto;">
-        <img
-          src={heroDesktop}
-          srcset={`${heroMobile} 640w, ${heroDesktop} 1200w`}
-          sizes="(max-width: 640px) 640px, 1200px"
-          width="1200"
-          height="675"
-          alt="Replace with descriptive alt text for the hero image"
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-          style="width: 100%; height: auto; max-width: 1200px;"
-        />
-        <h1 style="font-size: clamp(32px, 5vw, 56px); line-height: 1.15; margin: 0;">
-          Site Name
-        </h1>
-        <p style="font-size: 18px; max-width: 65ch; margin: 0;">
-          Replace this scaffold with the real homepage hero. Keep the srcset / preload / width-height /
-          fetchpriority pattern intact — that combination is what hits 100 Club mobile out of the gate.
-        </p>
+<Layout
+  title="Daniel W. Evans | Christian Author, Businessman and Minister"
+  description={s.homeMetaDescription}
+  ogImage={img(book.cover, 1200, 80)}
+  preloadImageMobile={coverM}
+  preloadImageDesktop={coverD}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${site}/#webpage`, name: 'Daniel W. Evans', url: `${site}/`, about: { '@id': `${site}/#person` }, isPartOf: { '@id': `${site}/#website` } }]}
+>
+  <main id="main">
+    <section class="hero on-ink">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">{s.motto}</p>
+          <h1>{s.name}</h1>
+          <p class="role">{s.roleLine}</p>
+          <p class="lead measure">{s.homeIntro}</p>
+          <p class="measure"><strong style="color:#fff">New: {book.title}.</strong> {book.directAnswer.replace(/^.*?Daniel W\. Evans\.\s*/, '')}</p>
+          <div class="btn-row">
+            <a class="btn btn-buy" href="/books/your-time/#editions">Choose your edition, from {from}</a>
+            <a class="btn btn-line" href="/books/your-time/#sample">Look inside</a>
+          </div>
+        </div>
+        <a class="hero-book" href="/books/your-time/" style="text-decoration:none">
+          <img
+            class="hero-cover"
+            src={coverD}
+            srcset={`${coverM} 300w, ${coverD} 600w`}
+            sizes="(max-width: 859px) 150px, 300px"
+            width="300"
+            height="450"
+            alt={book.cover.alt}
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="cap"><b>{book.title}</b><small>{book.subtitle}</small></span>
+        </a>
       </div>
     </section>
 
-    <!-- Below-fold regions may use reveal-on-scroll wrappers. Keep animation hooks OFF the hero. -->
+    <section class="section" aria-labelledby="helps">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What Your Time helps you do</p>
+          <h2 id="helps">Spend your hours on what matters most</h2>
+          <p>{book.readingNote}</p>
+        </div>
+        <div class="grid-4">
+          {book.helps.map((h: any, i: number) => (
+            <div class="card"><span class="num">{i + 1}</span><h3>{h.heading}</h3><p>{h.body}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="editions">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Find the right edition</p>
+          <h2 id="editions">Who are you giving it to?</h2>
+          <p>Every edition has the same book inside. Pick the cover that fits the person. Each one is in stock at the Spirit Media Publishing store.</p>
+        </div>
+        <div class="groups">
+          {groups.map((g) => (
+            <div class="group">
+              <h3>{g.name}</h3>
+              <ul class="chips">
+                {g.items.map((e: any) => (
+                  <li><a class="chip" href={e.url}>{e.label}<span>{money(e.price)}</span></a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p style="margin-top:22px"><a href="/books/your-time/#editions">See all 15 covers side by side</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about">
+      <div class="wrap person">
+        <img class="portrait" src={img(s.portrait, 280, 82)} width="140" height="168" alt={s.portrait.alt} loading="lazy" decoding="async" />
+        <div class="measure">
+          <p class="eyebrow">About Daniel</p>
+          <h2 id="about">Business since 1979. Ministry since 1982.</h2>
+          <p>{s.aboutShort}</p>
+          <a class="btn btn-line" href="/about/">Read Daniel's story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="speaking">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Speaking and coaching</p>
+          <h2 id="speaking">Invite Daniel to speak</h2>
+          <p>{s.speakingShort}</p>
+          <a class="btn btn-buy" href="/speaking/">See topics and ask about a date</a>
+        </div>
+        <ul class="ticks" aria-label="Featured topics">
+          {topics.map((t: any) => <li><strong>{t.title}.</strong> {t.summary}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section signup" aria-labelledby="signup">
+      <div class="wrap signup-grid">
+        <div>
+          <h2 id="signup">{s.signupHeading}</h2>
+          <p style="margin:0">{s.signupText}</p>
+        </div>
+        <form class="form" action="#" onsubmit="return false" aria-describedby="signup-note">
+          <label>Your email
+            <span class="inline-form"><input type="email" name="email" autocomplete="email" disabled placeholder="Opens at launch" /><button class="btn btn-buy" type="button" disabled>Sign up</button></span>
+          </label>
+          <p id="signup-note" class="form-note">Preview only. This form does not send anything yet.</p>
+        </form>
+      </div>
+    </section>
   </main>
 </Layout>
