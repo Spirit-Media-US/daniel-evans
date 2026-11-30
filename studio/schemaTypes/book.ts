@@ -243,6 +243,64 @@ export const partnerPage = defineType({
 	],
 });
 
+// Missions: /missions/ (singleton). Daniel's own lines only; third-party ministries out (kevin seat 22:33Z).
+// Seed build-notes/missions-page.json.
+export const missionsPage = defineType({
+	name: 'missionsPage',
+	title: 'Missions page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			title: "Daniel's words (verbatim)",
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'heading', type: 'string' }, { name: 'blocks', type: 'array', of: [{ type: 'object', fields: [{ name: 'text', type: 'text', rows: 4 }] }] }] }],
+		}),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
+// Privacy + Terms: /privacy/, /terms/ (docs privacyPage, termsPage). DRAFTS for Kevin; every claim must stay
+// true of the build (no analytics, cookies, live forms or payments today). Seed build-notes/legal-pages.json.
+export const legalPage = defineType({
+	name: 'legalPage',
+	title: 'Privacy / Terms page (DRAFT for Kevin)',
+	type: 'document',
+	fields: [
+		defineField({ name: 'path', type: 'string', readOnly: true }),
+		defineField({ name: 'draftLabel', title: 'Draft label (shown on the page)', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'heading', type: 'string' }, { name: 'paras', type: 'array', of: [{ type: 'text' }] }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Nuggets: /nuggets/ (singleton). Daniel's Life & Leadership Nugget PDFs as text (images stay out: rights
 // list). Seed build-notes/nuggets-page.json (gate lists every excluded nugget with its reason).
 export const nuggetsPage = defineType({

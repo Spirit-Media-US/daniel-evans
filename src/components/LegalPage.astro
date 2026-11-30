@@ -1,0 +1,53 @@
+---
+// Privacy / Terms body. DRAFTS for Kevin (kevin seat 22:33Z): plain language, true to what the site does
+// today. The draft label is shown at the top of the page. Copy: Sanity legalPage (build-notes/legal-pages.json).
+import Layout from '../layouts/Layout.astro';
+import { getDoc } from '../lib/content';
+
+interface Props { id: string; crumb: string }
+const { id, crumb } = Astro.props;
+const p = await getDoc(id);
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}${p.path}`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: crumb, item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{crumb}</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow} &middot; <strong class="draft-label">{p.draftLabel}</strong></p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label={p.h1}>
+      <div class="wrap measure article-body">
+        <div class="card in-short"><p><strong>{p.draftLabel}.</strong> Not reviewed or approved yet. It describes the private preview as it works today.</p></div>
+        {p.sections.map((s: any) => (
+          <div>
+            <h2>{s.heading}</h2>
+            {s.paras.map((x: string) => <p>{x}</p>)}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">{crumb} questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>

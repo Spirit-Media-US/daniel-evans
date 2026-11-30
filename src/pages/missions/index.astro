@@ -1,0 +1,63 @@
+---
+// Missions: /missions/. Daniel's own lines only (kevin seat 22:33Z); third-party ministries (names,
+// descriptions, links) and ACTION in Washington left out (Daniel question 22). Takes no gifts.
+// Copy: Sanity missionsPage (build-notes/missions-page.json), verbatim by substring.
+import Layout from '../../layouts/Layout.astro';
+import { getDoc, keep } from '../../lib/content';
+
+const p = await getDoc('missionsPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/missions/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, author: { '@id': `${site}/#person` },
+		about: { '@type': 'NGO', '@id': `${site}/ministry/#ministry`, name: 'Daniel Evans Ministries', legalName: 'Divine Touch, Inc.', nonprofitStatus: 'Nonprofit501c3' } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Missions', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Missions</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Missions, in Daniel's words">
+      <div class="wrap measure article-body">
+        {p.sections.map((s: any) => (
+          <div>
+            <h2>{s.heading}</h2>
+            {s.blocks.map((b: any) => <p>{keep(b.text)}</p>)}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Read and pray</p><h2 id="more-h">More from the ministry</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Missions questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{keep(f.answer)}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>
