@@ -35,6 +35,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Books hub + fasting hub intros and FAQs | `siteSettings` (booksIntro, fastingIntro, fastingFaqs) |
 | Fasting section: /fasting/, /fasting/what-is-biblical-fasting/, /fasting/how-to-fast/, /fasting/faq/ (23 Q&A) | `fastingPage` (seed: build-notes/fasting-pages.json; `ONLY=fastingPage` pushes just these) |
 | Business page /business/ (kingdom business; resources named, not linked) | `businessPage` (seed: build-notes/business-page.json; `ONLY=businessPage`) |
+| Ministry page /ministry/ (body verbatim by line range; AMP + Lockman line) | `ministryPage` (seed: build-notes/ministry-page.json; `ONLY=ministryPage`) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
