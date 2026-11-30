@@ -34,4 +34,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
-First slice (Home, /books/your-time/, /about/, /speaking/, 404) on dev preview, noindex. Seed script for content: /home/deploy/projects/daniel-evans-site/build-notes/content-seed.py.
+- Slice 1 (Home, /books/your-time/, /about/, /speaking/, 404) and slice 2 (15 gift-edition pages /books/your-time-<edition>/, route src/pages/books/[slug].astro) on dev preview, noindex.
+- Content seed: /home/deploy/projects/daniel-evans-site/build-notes/content-seed.py (+ edition-pages.json); gates refuse bad meta length, missing target term, "written for".
+- Next titles wait on Kevin's scope decisions 2 (outside links vs SMP publication for ~22 non-SMP titles) and 3 (core first).
+- Proof/status: /home/deploy/claude-config/jobs/seat-status/builder-daniel-evans-slice1-20261204.md
