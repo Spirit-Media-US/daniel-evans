@@ -202,6 +202,37 @@ export const articlesHub = defineType({
 	],
 });
 
+// Prayer: /prayer/ (singleton). Seed build-notes/prayer-page.json. The request form is a disabled
+// preview in the page template (no action, no script): it stores and sends nothing until launch.
+export const prayerPage = defineType({
+	name: 'prayerPage',
+	title: 'Prayer page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({ name: 'verse', type: 'object', fields: [{ name: 'ref', type: 'string' }, { name: 'version', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }),
+		defineField({ name: 'formNote', type: 'text', rows: 2 }),
+		defineField({ name: 'howHeading', type: 'string' }),
+		defineField({ name: 'howIntro', type: 'text', rows: 2 }),
+		defineField({ name: 'excerpts', title: "Daniel's words (verbatim)", type: 'array', of: [{ type: 'object', fields: [{ name: 'text', type: 'text', rows: 3 }] }] }),
+		defineField({ name: 'steps', type: 'array', of: [{ type: 'text', rows: 2 }] }),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Ministry: /ministry/ (singleton). Body verbatim from Daniel's Who We Are, What We Do and
 // Mission Statement pages; seed build-notes/ministry-page.json. Edit text here only with Daniel's OK.
 export const ministryPage = defineType({
