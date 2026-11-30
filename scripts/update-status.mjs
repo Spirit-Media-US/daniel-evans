@@ -13,9 +13,9 @@ import { dirname, join } from 'path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const STATUS_FILE = join(__dirname, '..', 'PROJECT-STATUS.md');
 
-const PROJECT_ID = 'REPLACE_PROJECT_ID';
+const PROJECT_ID = '5l3ogc0s';
 
-if (PROJECT_ID === 'REPLACE_PROJECT_ID') {
+if (PROJECT_ID === '5l3ogc0s') {
   console.log('⏭️  update-status: projectId placeholder not set — skipping (template repo).');
   process.exit(0);
 }

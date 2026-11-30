@@ -6,13 +6,13 @@
 
 ## Stack
 - **Framework:** Astro v5 + Tailwind CSS
-- **CMS:** Sanity (projectId: `REPLACE_PROJECT_ID`, dataset: `production`)
+- **CMS:** Sanity (projectId: `5l3ogc0s`, dataset: `production`)
 - **Hosting:** Netlify (free plan, public repo)
 - **DNS/Proxy:** Cloudflare (proxy status: PENDING — confirm after domain connect)
 - **Email/CRM:** GoHighLevel (GHL)
 - **Media:** Sanity CDN for images. YouTube for video. R2 for audio (if needed).
-- **Repo:** `Spirit-Media-US/REPLACE_REPO_NAME`
-- **Studio:** https://REPLACE_STUDIO_HOST.sanity.studio
+- **Repo:** `Spirit-Media-US/daniel-evans`
+- **Studio:** /studio/ (embedded)
 
 ---
 
@@ -26,7 +26,7 @@
 | book | 0 | |
 
 > Update counts by running:
-> `node -e "const {createClient}=require('@sanity/client');const c=createClient({projectId:'REPLACE_PROJECT_ID',dataset:'production',useCdn:false,apiVersion:'2024-01-01'});['siteSettings','testimonial','teamMember','blogPost'].forEach(async t=>console.log(t,await c.fetch('count(*[_type==\"'+t+'\"])')))"` 
+> `node -e "const {createClient}=require('@sanity/client');const c=createClient({projectId:'5l3ogc0s',dataset:'production',useCdn:false,apiVersion:'2024-01-01'});['siteSettings','testimonial','teamMember','blogPost'].forEach(async t=>console.log(t,await c.fetch('count(*[_type==\"'+t+'\"])')))"` 
 
 ---
 
