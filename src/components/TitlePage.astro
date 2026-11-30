@@ -30,7 +30,7 @@ const jsonLd = [
 	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.href}` })) },
 ];
 ---
-<Layout title={t.seoTitle} description={t.metaDescription} ogType="book" jsonLd={jsonLd}>
+<Layout title={t.seoTitle} description={t.metaDescription} ogType="book" jsonLd={jsonLd} noindexAtLaunch={!!t.noindexAtLaunch}>
   <main id="main">
     <section class="hero on-ink">
       <div class="wrap hero-grid">

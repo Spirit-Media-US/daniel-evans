@@ -19,8 +19,14 @@ interface Props {
 	preloadImageDesktop?: string;
 	preloadSizes?: string;
 	jsonLd?: object[];
+	/** Thin page with no own source yet: stays noindex even after launch. */
+	noindexAtLaunch?: boolean;
 }
-const { title, description, ogImage, ogType = 'website', preloadImageMobile, preloadImageDesktop, preloadSizes = '(max-width: 859px) 150px, 300px', jsonLd = [] } = Astro.props;
+const { title, description, ogImage, ogType = 'website', preloadImageMobile, preloadImageDesktop, preloadSizes = '(max-width: 859px) 150px, 300px', jsonLd = [], noindexAtLaunch = false } = Astro.props;
+// PRE-LAUNCH: every page is noindex. At launch set PRELAUNCH = false (and drop the
+// X-Robots-Tag line in public/_headers); pages with noindexAtLaunch stay noindex.
+const PRELAUNCH = true;
+const robots = PRELAUNCH || noindexAtLaunch ? 'noindex, nofollow' : 'index, follow';
 const currentYear = new Date().getFullYear();
 const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || '';
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin).href;
@@ -41,7 +47,8 @@ const siteLd = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={robots} />
+    {noindexAtLaunch && <meta name="smp-noindex-at-launch" content="true" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />

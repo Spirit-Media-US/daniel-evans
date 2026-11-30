@@ -62,5 +62,6 @@ export const title = defineType({
 		}),
 		defineField({ name: 'related', title: 'Related slugs', type: 'array', of: [{ type: 'string' }] }),
 		defineField({ name: 'whereToBuy', title: 'Where to buy (leave empty until Kevin decides)', type: 'string' }),
+		defineField({ name: 'noindexAtLaunch', title: 'Keep noindex at launch (thin page: no own source yet)', type: 'boolean' }),
 	],
 });
