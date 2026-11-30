@@ -34,7 +34,7 @@ const site = (Astro.site?.toString() || '').replace(/\/$/, '');
           <p class="lead measure">{s.homeIntro}</p>
           <p class="measure"><strong style="color:#fff">New: {book.title}.</strong> {book.directAnswer.replace(/^.*?Daniel W\. Evans\.\s*/, '')}</p>
           <div class="btn-row">
-            <a class="btn btn-buy" href="/books/your-time/#editions">Choose your edition, from {from}</a>
+            <a class="btn btn-buy" href="/books/your-time/#editions">Editions from {from}</a>
             <a class="btn btn-line" href="/books/your-time/#sample">Look inside</a>
           </div>
         </div>
@@ -76,7 +76,7 @@ const site = (Astro.site?.toString() || '').replace(/\/$/, '');
         <div class="section-head">
           <p class="eyebrow">Find the right edition</p>
           <h2 id="editions">Who are you giving it to?</h2>
-          <p>Every edition has the same book inside. Pick the cover that fits the person. Each one is in stock at the Spirit Media Publishing store.</p>
+          <p>Every edition has the same book inside. Pick the cover that fits the person. Each one is in stock at the Spirit Media Publishing store. <a href="/books/your-time/#editions">See all 15 covers</a>.</p>
         </div>
         <div class="groups">
           {groups.map((g) => (
@@ -90,7 +90,6 @@ const site = (Astro.site?.toString() || '').replace(/\/$/, '');
             </div>
           ))}
         </div>
-        <p style="margin-top:22px"><a href="/books/your-time/#editions">See all 15 covers side by side</a></p>
       </div>
     </section>
 
@@ -114,8 +113,8 @@ const site = (Astro.site?.toString() || '').replace(/\/$/, '');
           <p>{s.speakingShort}</p>
           <a class="btn btn-buy" href="/speaking/">See topics and ask about a date</a>
         </div>
-        <ul class="ticks" aria-label="Featured topics">
-          {topics.map((t: any) => <li><strong>{t.title}.</strong> {t.summary}</li>)}
+        <ul class="ticks home-topics" aria-label="Featured topics">
+          {topics.map((t: any) => <li><strong>{t.title}.</strong> <span>{t.summary}</span></li>)}
         </ul>
       </div>
     </section>
