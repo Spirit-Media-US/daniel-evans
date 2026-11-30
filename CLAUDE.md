@@ -37,6 +37,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Business page /business/ (kingdom business; resources named, not linked) | `businessPage` (seed: build-notes/business-page.json; `ONLY=businessPage`) |
 | Ministry page /ministry/ (body verbatim by line range; AMP + Lockman line) | `ministryPage` (seed: build-notes/ministry-page.json; `ONLY=ministryPage`) |
 | Prayer page /prayer/ (request line, Matthew 18:19 KJV, Daniel's verbatim words on prayer; form = disabled preview, onsubmit blocked) | `prayerPage` (seed: build-notes/prayer-page.json; `ONLY=prayerPage`) |
+| Contact page /contact/ (topic routing; form = disabled preview, submit blocked; NO email/postal address) | `contactPage` (seed: build-notes/contact-page.json; `ONLY=contactPage`) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
