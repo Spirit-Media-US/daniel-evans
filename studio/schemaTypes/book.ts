@@ -202,6 +202,32 @@ export const articlesHub = defineType({
 	],
 });
 
+// Nuggets: /nuggets/ (singleton). Daniel's Life & Leadership Nugget PDFs as text (images stay out: rights
+// list). Seed build-notes/nuggets-page.json (gate lists every excluded nugget with its reason).
+export const nuggetsPage = defineType({
+	name: 'nuggetsPage',
+	title: 'Nuggets page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({ name: 'intro', title: "Daniel's intro (verbatim)", type: 'array', of: [{ type: 'text', rows: 3 }] }),
+		defineField({
+			name: 'nuggets',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'title', type: 'string' },
+				{ name: 'words', type: 'number' },
+				{ name: 'blocks', type: 'array', of: [{ type: 'object', fields: [{ name: 'kind', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }] },
+			] }],
+		}),
+		defineField({ name: 'excluded', title: 'Left out (with reason)', type: 'array', readOnly: true, of: [{ type: 'string' }] }),
+	],
+});
+
 // Salvation: /salvation/ (singleton). Body verbatim from Daniel's Salvation page; NIV/NASB quotes shown in
 // the KJV (no credit line on file), AMP kept with the Lockman line. Seed build-notes/salvation-page.json.
 export const salvationPage = defineType({

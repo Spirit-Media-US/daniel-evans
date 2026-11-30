@@ -1,0 +1,61 @@
+---
+// Nuggets: /nuggets/. Daniel's Life and Leadership Nuggets page (intro verbatim) and the text of his
+// nugget PDFs (Sanity nuggetsPage; build-notes/nuggets-page.json). Words only: every nugget image is on
+// the rights list. Nuggets with no text layer, no author line or a third-party quote are left out.
+import Layout from '../../layouts/Layout.astro';
+import { getDoc } from '../../lib/content';
+
+const p = await getDoc('nuggetsPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/nuggets/`;
+const intro = p.intro.filter((x: string) => !/^\d\./.test(x));
+const questions = p.intro.filter((x: string) => /^\d\./.test(x)).map((x: string) => x.replace(/^\d\.\s*/, ''));
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, author: { '@id': `${site}/#person` },
+		hasPart: p.nuggets.map((n: any) => ({ '@type': 'Article', headline: n.title, url: `${url}#${n._key}`, wordCount: n.words, author: { '@id': `${site}/#person` } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Nuggets', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Nuggets</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-h">
+      <div class="wrap measure article-body">
+        <h2 id="why-h">Why Daniel writes them</h2>
+        {intro.map((x: string) => <p>{x}</p>)}
+        <h3>Five questions to ask as you read</h3>
+        <ol class="ladder">{questions.map((q: string) => <li>{q}</li>)}</ol>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="list-h">
+      <div class="wrap measure">
+        <h2 id="list-h">{p.nuggets.length} nuggets</h2>
+        <div class="faq">
+          {p.nuggets.map((n: any) => (
+            <details id={n._key}>
+              <summary>{n.title}</summary>
+              <div class="article-body" style="padding:0 18px 16px">
+                {n.blocks.map((b: any) => b.kind === 'h' ? <h3>{b.text}</h3> : <p>{b.text}</p>)}
+                <p class="byline-end">Daniel W. Evans</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
