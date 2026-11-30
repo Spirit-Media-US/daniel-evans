@@ -40,6 +40,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Contact page /contact/ (topic routing; form = disabled preview, submit blocked; NO email/postal address) | `contactPage` (seed: build-notes/contact-page.json; `ONLY=contactPage`) |
 | Give page /give/ — DRAFT, TAKES NO GIFTS (no button/form/payment link/processor/DonateAction; Kevin no-billable + Daniel Q4) | `givePage` (seed: build-notes/give-page.json; `ONLY=givePage`) |
 | Salvation page /salvation/ (verbatim; NIV/NASB quotes shown in KJV, AMP + Lockman; response form = disabled preview) | `salvationPage` (seed: build-notes/salvation-page.json; `ONLY=salvationPage`) |
+| Nuggets page /nuggets/ (intro verbatim + 24 of 42 nugget PDFs as text, no images; 18 left out with reasons, gate-checked) | `nuggetsPage` (seed: build-notes/nuggets-page.json; `ONLY=nuggetsPage`; letter-spacing joins logged in build-notes/nuggets-joins.txt) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
