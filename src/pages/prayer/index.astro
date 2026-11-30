@@ -38,7 +38,7 @@ const jsonLd = [
       <div class="wrap measure article-body">
         <h2 id="req-h">Send a prayer request</h2>
         <ul class="scriptures"><li><b>{p.verse.ref} ({p.verse.version})</b><span>{p.verse.text}</span></li></ul>
-        <form class="form" action="#" aria-describedby="req-note" data-preview="disabled">
+        <form class="form" action="#" onsubmit="return false" aria-describedby="req-note" data-preview="disabled">
           <label>Your name<input name="name" autocomplete="name" disabled /></label>
           <label>Your email<input type="email" name="email" autocomplete="email" disabled /></label>
           <label class="full">Your prayer request<textarea name="request" disabled></textarea></label>
