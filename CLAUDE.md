@@ -31,10 +31,13 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Speaking topics | `speakingTopic` |
 | About story, dated facts, quote | `aboutPage` |
 | Speaking direct answer, formats, audiences, places, sermon titles | `speakingPage` |
+| 22 titles not in the SMP store (guides, Extraordinary Giving set, leadership, Time Coin, 3 Steps) | `title` (no price, no buy link until Kevin 80a/80c; type-only covers until image rights clear) |
+| Books hub + fasting hub intros and FAQs | `siteSettings` (booksIntro, fastingIntro, fastingFaqs) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
 - Slice 1 (Home, /books/your-time/, /about/, /speaking/, 404) and slice 2 (15 gift-edition pages /books/your-time-<edition>/, route src/pages/books/[slug].astro) on dev preview, noindex.
 - Content seed: /home/deploy/projects/daniel-evans-site/build-notes/content-seed.py (+ edition-pages.json); gates refuse bad meta length, missing target term, "written for".
-- Next titles wait on Kevin's scope decisions 2 (outside links vs SMP publication for ~22 non-SMP titles) and 3 (core first).
+- Batch B (kevin seat 20:14Z): all 22 non-SMP titles at /books/<slug>/ (src/components/TitlePage.astro) + hubs /books/ and /books/prayer-and-fasting-guides/, drafts. Kevin still owns 80a (prices), 80c (where to buy), 80j (archive, phase 2: not started).
+- Sanity client uses useCdn:false (the CDN served stale content right after a publish).
 - Proof/status: /home/deploy/claude-config/jobs/seat-status/builder-daniel-evans-slice1-20261204.md
