@@ -202,6 +202,47 @@ export const articlesHub = defineType({
 	],
 });
 
+// Partner: /partner/ (singleton), DRAFT that SIGNS NO ONE UP and TAKES NO MONEY. Seed build-notes/partner-page.json.
+// Daniel's teaching on the U.R. 120 name, verbatim; no amount, benefit, form or payment link (Daniel questions 4 + 21).
+export const partnerPage = defineType({
+	name: 'partnerPage',
+	title: 'Partner page (draft, signs no one up)',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({ name: 'status', type: 'object', fields: [{ name: 'heading', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }),
+		defineField({ name: 'sourceNote', type: 'string' }),
+		defineField({
+			name: 'sections',
+			title: "Daniel's words (verbatim)",
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'heading', type: 'string' },
+				{ name: 'blocks', type: 'array', of: [{ type: 'object', fields: [
+					{ name: 'kind', type: 'string', options: { list: ['p', 'scripture'] } },
+					{ name: 'ref', title: 'Reference (KJV)', type: 'string' },
+					{ name: 'emphasis', type: 'string' },
+					{ name: 'text', type: 'text', rows: 3 },
+				] }] },
+			] }],
+		}),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Nuggets: /nuggets/ (singleton). Daniel's Life & Leadership Nugget PDFs as text (images stay out: rights
 // list). Seed build-notes/nuggets-page.json (gate lists every excluded nugget with its reason).
 export const nuggetsPage = defineType({

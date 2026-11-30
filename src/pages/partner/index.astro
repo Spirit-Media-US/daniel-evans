@@ -1,0 +1,82 @@
+---
+// Partner: /partner/. DRAFT that SIGNS NO ONE UP and TAKES NO MONEY: no form, no button, no payment link,
+// no processor, no amount, no partner benefits (Kevin's no-billable rule; Daniel questions 4 + 21).
+// Copy: Sanity partnerPage (build-notes/partner-page.json), Daniel's teaching on the U.R. 120 name verbatim;
+// his NIV quotes shown in the KJV of the same reference (no NIV credit line on file).
+import Layout from '../../layouts/Layout.astro';
+import { getDoc, keep } from '../../lib/content';
+
+const p = await getDoc('partnerPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/partner/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, author: { '@id': `${site}/#person` },
+		about: { '@type': 'NGO', '@id': `${site}/ministry/#ministry`, name: 'Daniel Evans Ministries', legalName: 'Divine Touch, Inc.', nonprofitStatus: 'Nonprofit501c3' } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Partner', item: url },
+	] },
+];
+// Split a verse on the word Daniel emphasised (he set "tarry" apart in Luke 24:49).
+const parts = (t: string, w?: string) => (w ? t.split(new RegExp(`\\b(${w})\\b`)) : [t]);
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Partner</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-h">
+      <div class="wrap measure">
+        <div class="card in-short"><h2 id="status-h">{p.status.heading}</h2><p>{p.status.text}</p></div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-label="Partnership, in Daniel's words">
+      <div class="wrap measure article-body">
+        <p class="source-note">{p.sourceNote}</p>
+        {p.sections.map((s: any) => (
+          <div>
+            <h2>{s.heading}</h2>
+            {(() => {
+              const out: any[] = [];
+              let run: any[] = [];
+              const flush = () => { if (run.length) { out.push(<ul class="scriptures">{run.map((b: any) => (
+                <li><b>{b.ref} [KJV]</b>{parts(b.text, b.emphasis).map((x: string, k: number) => (k % 2 ? <em>{x}</em> : x))}</li>
+              ))}</ul>); run = []; } };
+              for (const b of s.blocks) { if (b.kind === 'scripture') run.push(b); else { flush(); out.push(<p>{keep(b.text)}</p>); } }
+              flush();
+              return out;
+            })()}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Read and pray</p><h2 id="more-h">More from the ministry</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Partnership questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{keep(f.answer)}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>
