@@ -40,6 +40,18 @@ export async function getEditions() {
 		.filter(Boolean);
 }
 
+/** Titles not in the SMP store (no prices, no outside buy links until Kevin decides). */
+export async function getTitles() {
+	return sanityClient.fetch(`*[_type == "title"] | order(order asc)`);
+}
+export const GROUPS: Record<string, string> = {
+	fasting: 'Prayer and fasting guides',
+	giving: 'Extraordinary Giving',
+	leadership: 'Leadership',
+	time: 'Time',
+	money: 'Money and business',
+};
+
 export function img(source: any, w: number, q = 78) {
 	return urlFor(source).width(w).format('webp').quality(q).url();
 }

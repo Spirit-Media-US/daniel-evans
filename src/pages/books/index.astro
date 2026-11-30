@@ -1,0 +1,73 @@
+---
+// Books hub (/books/): every title by Daniel W. Evans. Target term: christian books.
+// Draft: non-SMP titles show no price and no outside buy link (Kevin 80a/80c).
+import Layout from '../../layouts/Layout.astro';
+import { getSettings, getBook, getEditions, getTitles, img, money, minPrice, GROUPS } from '../../lib/content';
+
+const s = await getSettings();
+const book = await getBook('your-time');
+const editions = await getEditions();
+const titles = await getTitles();
+const from = money(String(minPrice(editions)));
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/books/`;
+const order = ['fasting', 'giving', 'leadership', 'time', 'money'];
+const groups = order.map((g) => ({ key: g, name: GROUPS[g], items: titles.filter((t: any) => t.group === g && !/^(january|february|march|april|may|june|july|august|september|october|november|december)-/.test(t.slug.current)) }));
+const monthly = titles.filter((t: any) => /^(january|february|march|april|may|june|july|august|september|october|november|december)-/.test(t.slug.current));
+const all = [{ name: 'Your Time', url: `${site}/books/your-time/` }, ...titles.map((t: any) => ({ name: t.title, url: `${site}/books/${t.slug.current}/` }))];
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Christian books by Daniel W. Evans', url, about: { '@id': `${site}/#person` },
+		mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: a.url })) } },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Books', item: url },
+	] },
+];
+---
+<Layout title="Christian Books by Daniel W. Evans | Time, Giving, Leadership, Fasting" description="Christian books by Daniel W. Evans on time, giving, leadership, and prayer and fasting, including Your Time in 15 gift editions and 15 prayer and fasting guides." jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Books</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Books</p>
+          <h1>Christian books by Daniel W. Evans</h1>
+          {s.booksIntro.map((p: string, i: number) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="yt-h">
+      <div class="wrap person">
+        <img src={img(book.cover, 280)} srcset={`${img(book.cover, 140)} 140w, ${img(book.cover, 280)} 280w`} sizes="140px" width="140" height="210" alt={book.cover.alt} loading="lazy" decoding="async" style="border-radius:6px;box-shadow:0 8px 20px rgba(19,48,43,.25)" />
+        <div class="measure">
+          <p class="eyebrow">Newest book</p>
+          <h2 id="yt-h">Your Time</h2>
+          <p>{book.directAnswer}</p>
+          <div class="btn-row"><a class="btn btn-buy" href="/books/your-time/#editions">15 gift editions from {from}</a><a class="btn btn-line" href="/books/your-time/">About the book</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="all-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">All titles</p><h2 id="all-h">Guides, studies and more</h2><p>Where to buy these titles is coming soon.</p></div>
+        <div class="book-groups">
+          {groups.filter((g) => g.items.length).map((g) => (
+            <div>
+              <h3 class="ed-group">{g.name}</h3>
+              <ul class="book-list">
+                {g.items.map((t: any) => (
+                  <li><a class="rel" href={`/books/${t.slug.current}/`}><span class={`typecover mini g-${t.group}`} aria-hidden="true"><span class="tc-title">{t.title}</span></span><span><b>{t.title}</b><small>{t.format}</small></span></a></li>
+                ))}
+                {g.key === 'fasting' && (
+                  <li><a class="rel" href="/books/prayer-and-fasting-guides/"><span class="typecover mini g-fasting" aria-hidden="true"><span class="tc-title">12 monthly guides</span></span><span><b>Monthly 21 Day Prayer &amp; Fasting Guides</b><small>{monthly.length} guides, one for each month</small></span></a></li>
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

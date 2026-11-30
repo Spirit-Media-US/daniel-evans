@@ -5,5 +5,6 @@ import { faq } from './faq';
 import { speakingTopic } from './speakingTopic';
 import { aboutPage } from './aboutPage';
 import { speakingPage } from './speakingPage';
+import { title } from './book';
 
-export const schemaTypes: any[] = [siteSettings, book, edition, faq, speakingTopic, aboutPage, speakingPage];
+export const schemaTypes: any[] = [siteSettings, book, edition, title, faq, speakingTopic, aboutPage, speakingPage];

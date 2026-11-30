@@ -5,7 +5,9 @@ import { createImageUrlBuilder } from '@sanity/image-url';
 export const sanityClient = createClient({
   projectId: '5l3ogc0s',
   dataset: 'production',
-  useCdn: true,
+  // Static build: read the live API, not the CDN cache, so a build right after a
+  // publish carries the new content (the CDN served stale copy for minutes, 2026-11-30).
+  useCdn: false,
   apiVersion: '2024-01-01',
 });
 

@@ -26,7 +26,7 @@ const siteOrigin = (Astro.site && Astro.site.toString().replace(/\/$/, '')) || '
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin).href;
 const path = Astro.url.pathname;
 const nav = [
-	{ href: '/books/your-time/', label: 'Your Time' },
+	{ href: '/books/', label: 'Books' },
 	{ href: '/about/', label: 'About' },
 	{ href: '/speaking/', label: 'Speaking' },
 ];

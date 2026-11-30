@@ -31,3 +31,36 @@ export const book = defineType({
 		defineField({ name: 'availabilityNote', title: 'Base edition availability note', type: 'string' }),
 	],
 });
+
+// Daniel's titles that are not in the SMP store (guides, Extraordinary Giving set,
+// leadership book, Time Coin, 3 Steps program). Pages: /books/<slug>/.
+// No prices and no outside buy links until Kevin decides (80a, 80c): the page
+// shows "Where to buy: coming". Covers are type-only until image rights clear.
+export const title = defineType({
+	name: 'title',
+	title: 'Titles (not in the SMP store)',
+	type: 'document',
+	fields: [
+		defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
+		defineField({ name: 'slug', type: 'slug', options: { source: 'title' }, validation: (r) => r.required() }),
+		defineField({ name: 'group', type: 'string', options: { list: ['fasting', 'giving', 'leadership', 'time', 'money'] } }),
+		defineField({ name: 'format', type: 'string' }),
+		defineField({ name: 'schemaType', title: 'Schema type', type: 'string', options: { list: ['Book', 'CreativeWork', 'Course'] } }),
+		defineField({ name: 'order', type: 'number' }),
+		defineField({ name: 'term', title: 'Target search term', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening (first two sentences)', type: 'text', rows: 3 }),
+		defineField({ name: 'about', type: 'array', of: [{ type: 'text', rows: 3 }] }),
+		defineField({ name: 'inside', title: 'What is inside', type: 'array', of: [{ type: 'string' }] }),
+		defineField({ name: 'whoFor', title: 'Who it suits', type: 'text', rows: 2 }),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+		defineField({ name: 'related', title: 'Related slugs', type: 'array', of: [{ type: 'string' }] }),
+		defineField({ name: 'whereToBuy', title: 'Where to buy (leave empty until Kevin decides)', type: 'string' }),
+	],
+});

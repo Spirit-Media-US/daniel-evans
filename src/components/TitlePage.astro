@@ -1,0 +1,98 @@
+---
+// Book page for a title that is not in the SMP store (Sanity `title`).
+// DRAFT rules (kevin seat 20:14Z): no price (Kevin 80a), no outside buy link
+// until Kevin answers 80c ("Where to buy: coming"), no old-store cover image
+// (rights check flags all 194 old-site/venue files): the cover is type only.
+import Layout from '../layouts/Layout.astro';
+import { getTitles, GROUPS } from '../lib/content';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const titles = await getTitles();
+const t: any = titles.find((x: any) => x.slug.current === slug);
+const bySlug = new Map(titles.map((x: any) => [x.slug.current, x]));
+const related = (t.related || []).map((s: string) => (s === 'your-time' ? { slug: { current: 'your-time' }, title: 'Your Time', format: 'Book', group: 'time' } : bySlug.get(s))).filter(Boolean);
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/books/${slug}/`;
+const groupName = GROUPS[t.group] || 'Books';
+const hub = t.group === 'fasting' ? { name: 'Prayer and fasting guides', href: '/books/prayer-and-fasting-guides/' } : null;
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Books', href: '/books/' }, ...(hub ? [hub] : []), { name: t.title, href: `/books/${slug}/` }];
+const work: any = {
+	'@context': 'https://schema.org', '@type': t.schemaType || 'Book', '@id': `${url}#work`, name: t.title, url,
+	description: t.directAnswer, inLanguage: 'en',
+};
+if (t.schemaType === 'Course') work.provider = { '@id': `${site}/#person` };
+else work.author = { '@id': `${site}/#person` };
+const jsonLd = [
+	work,
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.href}` })) },
+];
+---
+<Layout title={t.seoTitle} description={t.metaDescription} ogType="book" jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink">
+      <div class="wrap hero-grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => i < crumbs.length - 1 ? <li><a href={c.href}>{c.name}</a></li> : <li aria-current="page">{c.name}</li>)}</ol></nav>
+          <p class="eyebrow">{t.format} by Daniel W. Evans</p>
+          <h1>{t.h1}</h1>
+          <p class="lead measure">{t.directAnswer}</p>
+          <p class="buy-note measure"><strong>Where to buy:</strong> coming. This page is a preview; ordering details will be added.</p>
+          <div class="btn-row">
+            <a class="btn btn-buy" href="#inside">What is inside</a>
+            <a class="btn btn-line" href={hub ? hub.href : '/books/'}>{hub ? 'All fasting guides' : 'All books'}</a>
+          </div>
+        </div>
+        <div class="hero-book">
+          <div class={`typecover g-${t.group}`} role="img" aria-label={`${t.title} by Daniel W. Evans (title card)`}>
+            <span class="tc-group">{groupName}</span>
+            <span class="tc-title">{t.title}</span>
+            <span class="tc-author">Daniel W. Evans</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-h">
+      <div class="wrap grid-2">
+        <div class="measure">
+          <p class="eyebrow">About this {t.format.toLowerCase()}</p>
+          <h2 id="about-h">What it is and why it helps</h2>
+          {t.about.map((p: string) => <p>{p}</p>)}
+        </div>
+        <div class="card" style="align-self:start">
+          <h3>Who it suits</h3>
+          <p>{t.whoFor}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="inside" aria-labelledby="inside-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Inside</p><h2 id="inside-h">What you get</h2></div>
+        <ul class="ticks measure">{t.inside.map((x: string) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Common questions</h2></div>
+        <div class="faq">{t.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="rel-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Related</p><h2 id="rel-h">More from Daniel W. Evans</h2></div>
+        <ul class="rel-list">
+          {related.map((r: any) => (
+            <li><a class="rel" href={`/books/${r.slug.current}/`}><span class={`typecover mini g-${r.group}`} aria-hidden="true"><span class="tc-title">{r.title}</span></span><span><b>{r.title}</b><small>{r.format}</small></span></a></li>
+          ))}
+        </ul>
+        <p style="margin-top:20px"><a href="/books/">All books by Daniel W. Evans</a> &middot; <a href="/about/">About Daniel</a></p>
+      </div>
+    </section>
+  </main>
+</Layout>

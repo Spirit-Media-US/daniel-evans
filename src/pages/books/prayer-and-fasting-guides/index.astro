@@ -1,0 +1,70 @@
+---
+// Prayer and fasting guides hub. Target term: prayer and fasting.
+// Draft: no prices, no outside buy links (Kevin 80a/80c).
+import Layout from '../../../layouts/Layout.astro';
+import { getSettings, getTitles } from '../../../lib/content';
+
+const s = await getSettings();
+const titles = await getTitles();
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const bySlug = new Map(titles.map((t: any) => [t.slug.current, t]));
+const main = ['3-day-prayer-fasting-guide', '21-day-prayer-fasting-guide', '40-days-prayer-fasting-guide'].map((x) => bySlug.get(x)).filter(Boolean);
+const monthly = MONTHS.map((m) => bySlug.get(`${m}-21-day-prayer-fasting-guide`)).filter(Boolean);
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/books/prayer-and-fasting-guides/`;
+const list = [...main, ...monthly];
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Prayer and fasting guides by Daniel W. Evans', url,
+		mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((t: any, i: number) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${site}/books/${t.slug.current}/` })) } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.fastingFaqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Books', item: `${site}/books/` },
+		{ '@type': 'ListItem', position: 3, name: 'Prayer and fasting guides', item: url },
+	] },
+];
+---
+<Layout title="Prayer and Fasting Guides by Daniel W. Evans | 3, 21 and 40 Days" description="Prayer and fasting guides by Daniel W. Evans: a 3-day guide for beginners, a 21-day guide for any time, 12 monthly 21-day guides and a 40-day study." jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/books/">Books</a></li><li aria-current="page">Prayer and fasting guides</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">Guides</p>
+          <h1>Prayer and fasting guides</h1>
+          {s.fastingIntro.map((p: string, i: number) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="len-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">By length</p><h2 id="len-h">3, 21 or 40 days</h2><p>Where to buy is coming soon.</p></div>
+        <ul class="book-list">
+          {main.map((t: any) => (
+            <li><a class="rel" href={`/books/${t.slug.current}/`}><span class="typecover mini g-fasting" aria-hidden="true"><span class="tc-title">{t.title}</span></span><span><b>{t.title}</b><small>{t.format}</small></span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="mo-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">By month</p><h2 id="mo-h">A 21-day guide for each month</h2><p>Each monthly guide has scripture selections chosen for its month.</p></div>
+        <ul class="book-list">
+          {monthly.map((t: any) => (
+            <li><a class="rel" href={`/books/${t.slug.current}/`}><span class="typecover mini g-fasting" aria-hidden="true"><span class="tc-title">{t.title.split(' ')[0]}</span></span><span><b>{t.title}</b><small>Monthly guide</small></span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Choosing a guide</h2></div>
+        <div class="faq">{s.fastingFaqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+        <p style="margin-top:24px">Daniel also teaches on prayer and fasting: see <a href="/speaking/">speaking topics</a>.</p>
+      </div>
+    </section>
+  </main>
+</Layout>

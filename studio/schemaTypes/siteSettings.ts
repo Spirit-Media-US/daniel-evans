@@ -14,6 +14,14 @@ export const siteSettings = defineType({
 		defineField({ name: 'speakingShort', title: 'Home: short speaking text', type: 'text', rows: 3 }),
 		defineField({ name: 'signupHeading', title: 'Sign-up heading', type: 'string' }),
 		defineField({ name: 'signupText', title: 'Sign-up text', type: 'text', rows: 2 }),
+		defineField({ name: 'booksIntro', title: 'Books hub: opening paragraphs', type: 'array', of: [{ type: 'text', rows: 3 }] }),
+		defineField({ name: 'fastingIntro', title: 'Fasting guides hub: opening paragraphs', type: 'array', of: [{ type: 'text', rows: 3 }] }),
+		defineField({
+			name: 'fastingFaqs',
+			title: 'Fasting guides hub: FAQs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
 		defineField({ name: 'portrait', title: 'Portrait', type: 'image', fields: [{ name: 'alt', type: 'string', title: 'Alt text' }] }),
 	],
 });

@@ -4,23 +4,31 @@
 // gift use and FAQ (Sanity `edition`), and never says the book was written for
 // the reader. Price/ISBN/stock come from the SMP store at build
 // (scripts/fetch-store-editions.mjs). Hero = edition cover (LCP), preloaded.
+// Also renders the 22 titles not in the SMP store (Sanity `title`) through
+// components/TitlePage.astro: no price, no outside buy link (Kevin 80a/80c).
 import Layout from '../../layouts/Layout.astro';
-import { getBook, getEditions, img, money } from '../../lib/content';
+import TitlePage from '../../components/TitlePage.astro';
+import { getBook, getEditions, getTitles, img, money } from '../../lib/content';
 
 export async function getStaticPaths() {
 	const eds = await getEditions();
-	return eds.filter((e: any) => e.h1).map((e: any) => ({ params: { slug: `your-time-${e.key}` }, props: { key: e.key } }));
+	const titles = await getTitles();
+	return [
+		...eds.filter((e: any) => e.h1).map((e: any) => ({ params: { slug: `your-time-${e.key}` }, props: { kind: 'edition', key: e.key } })),
+		...titles.map((t: any) => ({ params: { slug: t.slug.current }, props: { kind: 'title', key: t.slug.current } })),
+	];
 }
 
-const { key } = Astro.props as { key: string };
+const { kind, key } = Astro.props as { kind: 'edition' | 'title'; key: string };
+const isTitle = kind === 'title';
 const editions = await getEditions();
-const e: any = editions.find((x: any) => x.key === key);
+const e: any = isTitle ? { cover: null, faqs: [], h1: '', label: '', reasons: [], giftBody: [] } : editions.find((x: any) => x.key === key);
 const book = await getBook('your-time');
 const site = (Astro.site?.toString() || '').replace(/\/$/, '');
 const url = `${site}/books/your-time-${key}/`;
-const coverM = img(e.cover, 300);
-const coverD = img(e.cover, 600);
-const price = money(e.price);
+const coverM = isTitle ? '' : img(e.cover, 300);
+const coverD = isTitle ? '' : img(e.cover, 600);
+const price = isTitle ? '' : money(e.price);
 const isbn13 = String(e.isbn);
 const isbnShown = isbn13.length === 13 ? `${isbn13.slice(0, 3)}-${isbn13.slice(3, 4)}-${isbn13.slice(4, 10)}-${isbn13.slice(10, 12)}-${isbn13.slice(12)}` : isbn13;
 const buyFaq = {
@@ -32,7 +40,7 @@ const same = editions.filter((x: any) => x.key !== key && x.group === e.group);
 const others = editions.filter((x: any) => x.key !== key && x.group !== e.group);
 const siblings = [...same, ...others].slice(0, 3);
 
-const jsonLd = [
+const jsonLd = isTitle ? [] : [
 	{
 		'@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#book`, name: e.storeTitle, alternativeHeadline: book.subtitle,
 		author: { '@id': `${site}/#person` }, publisher: { '@type': 'Organization', name: 'Spirit Media Publishing', url: 'https://spiritmediapublishing.com/' },
@@ -48,6 +56,7 @@ const jsonLd = [
 	] },
 ];
 ---
+{isTitle ? <TitlePage slug={key} /> : (
 <Layout title={e.seoTitle} description={e.metaDescription} ogImage={img(e.cover, 1200, 80)} ogType="book" preloadImageMobile={coverM} preloadImageDesktop={coverD} jsonLd={jsonLd}>
   <main id="main">
     <section class="hero on-ink">
@@ -126,3 +135,4 @@ const jsonLd = [
     </div>
   </div>
 </Layout>
+)}
