@@ -84,7 +84,7 @@ const site = (Astro.site?.toString() || '').replace(/\/$/, '');
               <h3>{g.name}</h3>
               <ul class="chips">
                 {g.items.map((e: any) => (
-                  <li><a class="chip" href={e.url}>{e.label}<span>{money(e.price)}</span></a></li>
+                  <li><a class="chip" href={`/books/your-time-${e.key}/`}>{e.label}<span>{money(e.price)}</span></a></li>
                 ))}
               </ul>
             </div>

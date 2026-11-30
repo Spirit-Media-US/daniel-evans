@@ -111,12 +111,14 @@ const jsonLd = [
             <h3 class="ed-group">{g.name}</h3>
             <ul class="ed-grid">
               {g.items.map((e: any) => (
-                <li><a class="ed" href={e.url}>
-                  <img src={img(e.cover, 240)} srcset={`${img(e.cover, 160)} 160w, ${img(e.cover, 240)} 240w, ${img(e.cover, 360)} 360w`} sizes="(max-width: 639px) 30vw, 180px" width="160" height="240" alt={e.cover.alt} loading="lazy" decoding="async" />
-                  <b>{e.label}</b>
+                <li class="ed">
+                  <a class="ed-link" href={`/books/your-time-${e.key}/`}>
+                    <img src={img(e.cover, 240)} srcset={`${img(e.cover, 160)} 160w, ${img(e.cover, 240)} 240w, ${img(e.cover, 360)} 360w`} sizes="(max-width: 479px) 45vw, 180px" width="160" height="240" alt={e.cover.alt} loading="lazy" decoding="async" />
+                    <b>{e.label}</b>
+                  </a>
                   <span class="price">{money(e.price)} paperback</span>
-                  <span class="go">Buy this edition</span>
-                </a></li>
+                  <a class="go" href={e.url}>Buy this edition</a>
+                </li>
               ))}
             </ul>
           </div>

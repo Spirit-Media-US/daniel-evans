@@ -1,0 +1,129 @@
+---
+// Your Time gift-edition pages: /books/your-time-<key>/ (slice 2).
+// Every edition has the same book text, so each page carries its own opening,
+// gift use and FAQ (Sanity `edition`), and never says the book was written for
+// the reader. Price/ISBN/stock come from the SMP store at build
+// (scripts/fetch-store-editions.mjs). Hero = edition cover (LCP), preloaded.
+import Layout from '../../layouts/Layout.astro';
+import { getBook, getEditions, img, money } from '../../lib/content';
+
+export async function getStaticPaths() {
+	const eds = await getEditions();
+	return eds.filter((e: any) => e.h1).map((e: any) => ({ params: { slug: `your-time-${e.key}` }, props: { key: e.key } }));
+}
+
+const { key } = Astro.props as { key: string };
+const editions = await getEditions();
+const e: any = editions.find((x: any) => x.key === key);
+const book = await getBook('your-time');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/books/your-time-${key}/`;
+const coverM = img(e.cover, 300);
+const coverD = img(e.cover, 600);
+const price = money(e.price);
+const isbn13 = String(e.isbn);
+const isbnShown = isbn13.length === 13 ? `${isbn13.slice(0, 3)}-${isbn13.slice(3, 4)}-${isbn13.slice(4, 10)}-${isbn13.slice(10, 12)}-${isbn13.slice(12)}` : isbn13;
+const buyFaq = {
+	question: `How much is the ${e.h1.replace('Your Time, ', '')} and where do I buy it?`,
+	answer: `It is ${price} in paperback (ISBN ${isbn13}) at the Spirit Media Publishing store${e.inStock ? ', where it is in stock' : ''}. The button on this page opens that store page.`,
+};
+const faqs = [...(e.faqs || []), buyFaq];
+const same = editions.filter((x: any) => x.key !== key && x.group === e.group);
+const others = editions.filter((x: any) => x.key !== key && x.group !== e.group);
+const siblings = [...same, ...others].slice(0, 3);
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#book`, name: e.storeTitle, alternativeHeadline: book.subtitle,
+		author: { '@id': `${site}/#person` }, publisher: { '@type': 'Organization', name: 'Spirit Media Publishing', url: 'https://spiritmediapublishing.com/' },
+		bookFormat: 'https://schema.org/Paperback', isbn: isbn13, numberOfPages: 60, inLanguage: 'en', image: img(e.cover, 1200, 80), url,
+		description: e.directAnswer, exampleOfWork: { '@id': `${site}/books/your-time/#book` },
+		offers: { '@type': 'Offer', price: e.price, priceCurrency: e.currency, availability: e.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: e.url, seller: { '@type': 'Organization', name: 'Spirit Media Publishing' } },
+	},
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Your Time', item: `${site}/books/your-time/` },
+		{ '@type': 'ListItem', position: 3, name: e.label, item: url },
+	] },
+];
+---
+<Layout title={e.seoTitle} description={e.metaDescription} ogImage={img(e.cover, 1200, 80)} ogType="book" preloadImageMobile={coverM} preloadImageDesktop={coverD} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink">
+      <div class="wrap hero-grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/books/your-time/">Your Time</a></li><li aria-current="page">{e.label}</li></ol></nav>
+          <p class="eyebrow">A gift edition of Your Time by Daniel W. Evans</p>
+          <h1>{e.h1}</h1>
+          <p class="role">{book.subtitle}</p>
+          <p class="lead measure">{e.directAnswer}</p>
+          <p class="measure">{price} paperback &middot; 60 pages, 4 x 6 inches &middot; ISBN {isbnShown}</p>
+          <div class="btn-row">
+            <a class="btn btn-buy" href={e.url}>Buy for {price}</a>
+            <a class="btn btn-line" href="#inside">What is inside</a>
+          </div>
+        </div>
+        <div class="hero-book">
+          <img class="hero-cover" src={coverD} srcset={`${coverM} 300w, ${coverD} 600w`} sizes="(max-width: 859px) 150px, 300px" width="300" height="450" alt={e.cover.alt} fetchpriority="high" loading="eager" decoding="async" />
+          <span class="cap"><b>{e.label} edition</b><small>{e.inStock ? 'In stock at the Spirit Media Publishing store' : 'See the store for availability'}</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gift-h">
+      <div class="wrap grid-2">
+        <div class="measure">
+          <p class="eyebrow">Why it makes a good gift</p>
+          <h2 id="gift-h">{e.giftHeading}</h2>
+          {e.giftBody.map((p: string) => <p>{p}</p>)}
+        </div>
+        <div class="card" style="align-self:start">
+          <h3>One book, many covers</h3>
+          <p>Every edition of Your Time has the same words inside. This edition has its own cover, edition name and ISBN; the book itself is for any Christian.</p>
+          <p style="margin:0"><a href="/books/your-time/">About the book</a> &middot; <a href="/books/your-time/#editions">All 15 editions</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="inside" aria-labelledby="inside-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">From the book</p><h2 id="inside-h">Three passages that suit this gift</h2></div>
+        <div class="grid-4 three">
+          {e.reasons.map((r: any, i: number) => (<div class="card"><span class="num">{i + 1}</span><h3>{r.heading}</h3><p>{r.body}</p><p class="form-note">Chapter: {r.chapter}</p></div>))}
+        </div>
+        <h3 style="margin-top:32px">The nine chapters</h3>
+        <ol class="chapters">{book.chapters.map((c: string) => <li>{c}</li>)}</ol>
+        <p style="margin-top:12px"><a href="/books/your-time/#sample">Look inside: sample pages</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">About the {e.label.toLowerCase()} edition</h2></div>
+        <div class="faq">{faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Other editions</p><h2 id="more-h">Same book, other covers</h2></div>
+        <ul class="ed-grid">
+          {siblings.map((s: any) => (
+            <li><a class="ed" href={`/books/your-time-${s.key}/`}>
+              <img src={img(s.cover, 240)} srcset={`${img(s.cover, 160)} 160w, ${img(s.cover, 240)} 240w, ${img(s.cover, 360)} 360w`} sizes="(max-width: 479px) 45vw, 180px" width="160" height="240" alt={s.cover.alt} loading="lazy" decoding="async" />
+              <b>{s.label}</b><span class="price">{money(s.price)} paperback</span><span class="go">See this edition</span>
+            </a></li>
+          ))}
+        </ul>
+        <p style="margin-top:20px"><a href="/books/your-time/">Your Time: about the book</a> &middot; <a href="/about/">About Daniel W. Evans</a></p>
+      </div>
+    </section>
+  </main>
+  <div class="buybar" role="region" aria-label={`Buy ${e.h1}`}>
+    <div class="wrap">
+      <p>{e.label} edition<small>{price} paperback</small></p>
+      <a class="btn btn-buy" href={e.url}>Buy for {price}</a>
+    </div>
+  </div>
+</Layout>

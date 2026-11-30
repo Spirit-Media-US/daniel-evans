@@ -117,6 +117,11 @@ a:hover{color:var(--jade-dark)}
 .ed b{font-family:var(--head);font-size:.92rem;line-height:1.2}
 .ed{min-width:0}
 .ed img{width:100%}
+.ed .ed-link{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.ed .ed-link:hover b{text-decoration:underline}
+li.ed:hover{border-color:var(--line)}
+.ed a.go{display:inline-flex;align-items:center;min-height:44px;color:var(--jade)}
+@media (min-width:1000px){.grid-4.three{grid-template-columns:repeat(3,1fr)}}
 .ed .price{font-weight:600;color:var(--jade);font-size:.95rem}
 .ed .go{margin-top:auto;font-family:var(--head);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
 .ed-group{margin:0 0 .6em;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
