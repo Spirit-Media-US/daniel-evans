@@ -53,7 +53,7 @@ const jsonLd = [
         <h2 id="how-h">{p.howHeading}</h2>
         <p>{p.howIntro}</p>
         {p.excerpts.map((e: any) => <blockquote class="quote">{e.text}<cite>Daniel W. Evans</cite></blockquote>)}
-        <h3>In five steps</h3>
+        <h3 style="margin-top:32px">In five steps</h3>
         <ol class="ladder">{p.steps.map((s: string) => <li>{s}</li>)}</ol>
       </div>
     </section>

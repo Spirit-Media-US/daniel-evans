@@ -36,6 +36,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Fasting section: /fasting/, /fasting/what-is-biblical-fasting/, /fasting/how-to-fast/, /fasting/faq/ (23 Q&A) | `fastingPage` (seed: build-notes/fasting-pages.json; `ONLY=fastingPage` pushes just these) |
 | Business page /business/ (kingdom business; resources named, not linked) | `businessPage` (seed: build-notes/business-page.json; `ONLY=businessPage`) |
 | Ministry page /ministry/ (body verbatim by line range; AMP + Lockman line) | `ministryPage` (seed: build-notes/ministry-page.json; `ONLY=ministryPage`) |
+| Prayer page /prayer/ (request line, Matthew 18:19 KJV, Daniel's verbatim words on prayer; form = disabled preview, onsubmit blocked) | `prayerPage` (seed: build-notes/prayer-page.json; `ONLY=prayerPage`) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
