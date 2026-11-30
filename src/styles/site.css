@@ -215,7 +215,7 @@ a:hover{color:var(--jade-dark)}
   .grid-4 .card{border:0;padding:0;background:none;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
   .grid-4 .card .num{grid-row:span 2;margin:0}
   .grid-4 .card h3{margin:4px 0 .2em}
-  .chip{min-height:44px;padding:8px 12px;font-size:.92rem}
+  .chip{min-height:44px;padding:5px 12px;font-size:.92rem;line-height:1.15;gap:0}
   .groups{gap:16px}
   .person{grid-template-columns:96px 1fr;gap:16px}
   .person .portrait{width:96px;height:115px}
