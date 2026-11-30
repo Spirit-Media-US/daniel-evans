@@ -239,7 +239,7 @@ li.ed:hover{border-color:var(--line)}
   .section{padding:40px 0}
   .section-head{margin-bottom:18px}
   .grid-4{gap:14px}
-  .grid-4 .card{border:0;padding:0;background:none;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
+  .grid-4 .card:not(.fast-card){border:0;padding:0;background:none;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
   .grid-4 .card .num{grid-row:span 2;margin:0}
   .grid-4 .card h3{margin:4px 0 .2em}
   .grid-4 .card>p{grid-column:2}
