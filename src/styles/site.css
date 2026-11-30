@@ -108,6 +108,8 @@ a:hover{color:var(--jade-dark)}
 .ed:hover{border-color:var(--jade);color:var(--ink)}
 .ed img{border-radius:4px;box-shadow:0 4px 12px rgba(19,48,43,.22);outline:1px solid rgba(19,48,43,.18)}
 .ed b{font-family:var(--head);font-size:.92rem;line-height:1.2}
+.ed,.ed b,.ed .price,.ed .go{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ed-grid{gap:10px}.ed{padding:8px}.ed b{font-size:.82rem}.ed .price{font-size:.88rem}.ed .go{font-size:.8rem}}
 .ed .price{font-weight:600;color:var(--jade);font-size:.95rem}
 .ed .go{margin-top:auto;font-family:var(--head);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
 .ed-group{margin:0 0 .6em;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
