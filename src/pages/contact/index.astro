@@ -1,0 +1,67 @@
+---
+// Contact: /contact/. Merges the old Contact Us, Store Questions and Technical Questions pages.
+// No email or postal address is printed (team rule). The contact form is a DISABLED PREVIEW:
+// action "#", submit blocked, every field disabled, no script. It stores and sends nothing until launch.
+import Layout from '../../layouts/Layout.astro';
+import { getDoc } from '../../lib/content';
+
+const p = await getDoc('contactPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/contact/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, about: { '@id': `${site}/#person` } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Contact', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="topics-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Start here</p><h2 id="topics-h">What is your message about?</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.topics.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" id="message" aria-labelledby="msg-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Everything else</p><h2 id="msg-h">Send a message</h2></div>
+        <form class="form two" action="#" onsubmit="return false" aria-describedby="msg-note" style="max-width:860px">
+          <label>Your name<input name="name" autocomplete="name" disabled /></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" disabled /></label>
+          <label class="full">Topic
+            <select name="topic" disabled>{p.formTopics.map((t: string) => <option>{t}</option>)}</select>
+          </label>
+          <label class="full">Your message<textarea name="message" disabled></textarea></label>
+          <div class="full"><button class="btn btn-buy" type="button" disabled>Send message</button></div>
+          <p id="msg-note" class="form-note full">{p.formNote}</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Contact questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>

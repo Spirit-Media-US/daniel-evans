@@ -202,6 +202,33 @@ export const articlesHub = defineType({
 	],
 });
 
+// Contact: /contact/ (singleton). Seed build-notes/contact-page.json. Never put an email or postal
+// address here. The form is a disabled preview in the page template: it stores and sends nothing.
+export const contactPage = defineType({
+	name: 'contactPage',
+	title: 'Contact page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({
+			name: 'topics',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({ name: 'formTopics', type: 'array', of: [{ type: 'string' }] }),
+		defineField({ name: 'formNote', type: 'text', rows: 2 }),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Prayer: /prayer/ (singleton). Seed build-notes/prayer-page.json. The request form is a disabled
 // preview in the page template (no action, no script): it stores and sends nothing until launch.
 export const prayerPage = defineType({
