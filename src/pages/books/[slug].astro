@@ -25,7 +25,7 @@ const isbn13 = String(e.isbn);
 const isbnShown = isbn13.length === 13 ? `${isbn13.slice(0, 3)}-${isbn13.slice(3, 4)}-${isbn13.slice(4, 10)}-${isbn13.slice(10, 12)}-${isbn13.slice(12)}` : isbn13;
 const buyFaq = {
 	question: `How much is the ${e.h1.replace('Your Time, ', '')} and where do I buy it?`,
-	answer: `It is ${price} in paperback (ISBN ${isbn13}) at the Spirit Media Publishing store${e.inStock ? ', where it is in stock' : ''}. The button on this page opens that store page.`,
+	answer: `${price}, paperback, ISBN ${isbn13}, from the Spirit Media Publishing store${e.inStock ? ' (in stock)' : ''}.`,
 };
 const faqs = [...(e.faqs || []), buyFaq];
 const same = editions.filter((x: any) => x.key !== key && x.group === e.group);
@@ -79,9 +79,10 @@ const jsonLd = [
           {e.giftBody.map((p: string) => <p>{p}</p>)}
         </div>
         <div class="card" style="align-self:start">
-          <h3>One book, many covers</h3>
-          <p>Every edition of Your Time has the same words inside. This edition has its own cover, edition name and ISBN; the book itself is for any Christian.</p>
-          <p style="margin:0"><a href="/books/your-time/">About the book</a> &middot; <a href="/books/your-time/#editions">All 15 editions</a></p>
+          <h3>Who it suits</h3>
+          <p>{e.whoFor}</p>
+          <h3>When to give it</h3>
+          <ul class="ticks">{(e.whenToGive || []).map((w: string) => <li>{w}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -92,9 +93,7 @@ const jsonLd = [
         <div class="grid-4 three">
           {e.reasons.map((r: any, i: number) => (<div class="card"><span class="num">{i + 1}</span><h3>{r.heading}</h3><p>{r.body}</p><p class="form-note">Chapter: {r.chapter}</p></div>))}
         </div>
-        <h3 style="margin-top:32px">The nine chapters</h3>
-        <ol class="chapters">{book.chapters.map((c: string) => <li>{c}</li>)}</ol>
-        <p style="margin-top:12px"><a href="/books/your-time/#sample">Look inside: sample pages</a></p>
+        <p style="margin-top:24px">Same text in every edition. See <a href="/books/your-time/#inside">the nine chapters</a> and <a href="/books/your-time/#sample">sample pages</a>.</p>
       </div>
     </section>
 

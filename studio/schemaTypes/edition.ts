@@ -19,6 +19,8 @@ export const edition = defineType({
 		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
 		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
 		defineField({ name: 'directAnswer', title: 'Opening (first two sentences)', type: 'text', rows: 3 }),
+		defineField({ name: 'whoFor', title: 'Who it suits', type: 'text', rows: 2 }),
+		defineField({ name: 'whenToGive', title: 'When to give it', type: 'array', of: [{ type: 'string' }] }),
 		defineField({ name: 'giftHeading', type: 'string' }),
 		defineField({ name: 'giftBody', type: 'array', of: [{ type: 'text', rows: 3 }] }),
 		defineField({
