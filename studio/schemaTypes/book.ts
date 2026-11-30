@@ -202,6 +202,42 @@ export const articlesHub = defineType({
 	],
 });
 
+// Salvation: /salvation/ (singleton). Body verbatim from Daniel's Salvation page; NIV/NASB quotes shown in
+// the KJV (no credit line on file), AMP kept with the Lockman line. Seed build-notes/salvation-page.json.
+export const salvationPage = defineType({
+	name: 'salvationPage',
+	title: 'Salvation page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'heading', type: 'string' },
+				{ name: 'paras', type: 'array', of: [{ type: 'text', rows: 3 }] },
+				{ name: 'steps', type: 'boolean' },
+				{ name: 'faq', type: 'boolean' },
+				{ name: 'prayer', type: 'text', rows: 5 },
+			] }],
+		}),
+		defineField({ name: 'faqs', type: 'array', readOnly: true, of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }] }),
+		defineField({ name: 'words', type: 'number', readOnly: true }),
+		defineField({ name: 'notices', type: 'array', of: [{ type: 'string' }], readOnly: true }),
+		defineField({ name: 'formIntro', type: 'text', rows: 2 }),
+		defineField({ name: 'formNote', type: 'text', rows: 2 }),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+	],
+});
+
 // Give: /give/ (singleton), DRAFT. Seed build-notes/give-page.json. No payment service, link, form or
 // button may be added here without Kevin's approval (no-billable rule) and Daniel's answer (question 4).
 export const givePage = defineType({

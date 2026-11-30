@@ -1,0 +1,77 @@
+---
+// Salvation: /salvation/. Daniel's Salvation page, body verbatim by line range (Sanity salvationPage,
+// build-notes/salvation-page.json). NIV/NASB quotes are shown in the KJV of the same reference (no credit
+// line on file; Daniel question 19); AMP kept with the Lockman line. The response form is a DISABLED
+// preview: action "#", submit blocked, every field disabled, no script. It stores and sends nothing.
+import Layout from '../../layouts/Layout.astro';
+import { AMP_NOTICE, getDoc } from '../../lib/content';
+
+const p = await getDoc('salvationPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/salvation/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, about: { '@type': 'Thing', name: 'Salvation' }, author: { '@id': `${site}/#person` } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Salvation', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Salvation</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+          <div class="btn-row"><a class="btn btn-buy" href="#prayer">The prayer</a><a class="btn btn-line" href="#now-what">I am saved: now what?</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Salvation, in Daniel's words">
+      <div class="wrap measure article-body">
+        <p class="source-note">In Daniel's own words. Scripture he quoted from the NIV and NASB is shown here in the King James Version.</p>
+        {p.sections.map((s: any, i: number) => (
+          <div id={s.prayer ? 'prayer' : i === p.sections.length - 1 ? 'now-what' : undefined}>
+            <h2>{s.heading}</h2>
+            {s.paras.map((x: string) => <p>{x}</p>)}
+            {s.prayer && <blockquote class="quote">{s.prayer}</blockquote>}
+          </div>
+        ))}
+        {p.notices?.includes('AMP') && <p class="notice">{AMP_NOTICE}</p>}
+      </div>
+    </section>
+
+    <section class="section tint" id="share" aria-labelledby="share-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Tell us</p><h2 id="share-h">Share your Good News</h2></div>
+        <p class="measure">{p.formIntro}</p>
+        <form class="form two" action="#" onsubmit="return false" aria-describedby="share-note" style="max-width:860px">
+          <label>Your name<input name="name" autocomplete="name" disabled /></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" disabled /></label>
+          <label class="full">Did you receive Christ as your Lord and Savior?
+            <select name="received" disabled><option>Yes</option><option>No</option></select>
+          </label>
+          <label class="full">Anything you would like to tell us<textarea name="message" disabled></textarea></label>
+          <div class="full"><button class="btn btn-buy" type="button" disabled>Send</button></div>
+          <p id="share-note" class="form-note full">{p.formNote}</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Next steps</p><h2 id="next-h">Grow in your new life</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
