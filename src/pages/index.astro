@@ -3,13 +3,15 @@
 // via Layout props + fetchpriority="high", explicit width/height, no animation.
 import Layout from '../layouts/Layout.astro';
 import { getSettings, getBook, getEditions, getTopics, img, money, minPrice } from '../lib/content';
+import { urlFor } from '../lib/sanity';
 
 const s = await getSettings();
 const book = await getBook('your-time');
 const editions = await getEditions();
 const topics = (await getTopics()).filter((t: any) => t.featured);
-const coverM = img(book.cover, 300);
-const coverD = img(book.cover, 600);
+// Trait 1: pre-sized WebP hero per viewport (300w phone, 600w desktop / 2x)
+const coverM = urlFor(book.cover).width(300).format('webp').quality(78).url();
+const coverD = urlFor(book.cover).width(600).format('webp').quality(78).url();
 const groups = ['People', 'Occasions', 'Work and service'].map((g) => ({ name: g, items: editions.filter((e: any) => e.group === g) }));
 const from = money(String(minPrice(editions)));
 const site = (Astro.site?.toString() || '').replace(/\/$/, '');
