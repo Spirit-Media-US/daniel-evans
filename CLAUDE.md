@@ -41,6 +41,8 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | Give page /give/ — DRAFT, TAKES NO GIFTS (no button/form/payment link/processor/DonateAction; Kevin no-billable + Daniel Q4) | `givePage` (seed: build-notes/give-page.json; `ONLY=givePage`) |
 | Salvation page /salvation/ (verbatim; NIV/NASB quotes shown in KJV, AMP + Lockman; response form = disabled preview) | `salvationPage` (seed: build-notes/salvation-page.json; `ONLY=salvationPage`) |
 | Partner page /partner/ — DRAFT, SIGNS NO ONE UP, TAKES NO MONEY (no form/button/amount/benefits/payment link; Daniel's U.R. 120 teaching verbatim, NIV quotes in KJV; Daniel Q4 + Q21) | `partnerPage` (seed: build-notes/partner-page.json; `ONLY=partnerPage`) |
+| Missions page /missions/ (Daniel's own lines only; third-party ministries + ACTION in Washington out; kevin seat 22:33Z) | `missionsPage` (seed: build-notes/missions-page.json; `ONLY=missionsPage`) |
+| Privacy /privacy/ + Terms /terms/ — DRAFTS for Kevin, labelled on the page; claims must stay true of the build (no analytics/cookies/live forms/payments today) | `legalPage` docs `privacyPage`, `termsPage` (seed: build-notes/legal-pages.json; `ONLY=legalPage`) |
 | Nuggets page /nuggets/ (intro verbatim + 24 of 42 nugget PDFs as text, no images; 18 left out with reasons, gate-checked) | `nuggetsPage` (seed: build-notes/nuggets-page.json; `ONLY=nuggetsPage`; letter-spacing joins logged in build-notes/nuggets-joins.txt) |
 | Nav, footer, layout, JSON-LD | static |
 
