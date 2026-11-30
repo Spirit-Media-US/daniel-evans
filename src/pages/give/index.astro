@@ -3,7 +3,7 @@
 // account, no DonateAction in schema. Kevin's no-billable rule + Daniel question 4 (keep donations?
 // which account?). Copy: Sanity givePage (build-notes/give-page.json), Daniel's lines verbatim.
 import Layout from '../../layouts/Layout.astro';
-import { getDoc } from '../../lib/content';
+import { getDoc, keep } from '../../lib/content';
 
 const p = await getDoc('givePage');
 const site = (Astro.site?.toString() || '').replace(/\/$/, '');
@@ -42,7 +42,7 @@ const jsonLd = [
         <h2 id="why-h">Why Daniel gives</h2>
         {p.quotes.map((q: any) => <blockquote class="quote">{q.text}<cite>Daniel W. Evans</cite></blockquote>)}
         <h2>What gifts support</h2>
-        {p.supports.map((s: any) => <p>{s.text}</p>)}
+        {p.supports.map((s: any) => <p>{keep(s.text)}</p>)}
       </div>
     </section>
 
@@ -60,7 +60,7 @@ const jsonLd = [
     <section class="section tint" aria-labelledby="faq-h">
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Giving questions</h2></div>
-        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{keep(f.answer)}</p></details>))}</div>
       </div>
     </section>
   </main>

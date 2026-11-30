@@ -4,7 +4,7 @@
 // (Sanity ministryPage; build-notes/ministry-page.json). AMP quotes carry the Lockman credit line.
 // Out: testimonies, ACTION in Washington and its pictures (archive), missions partners, give/partner.
 import Layout from '../../layouts/Layout.astro';
-import { AMP_NOTICE, getDoc } from '../../lib/content';
+import { AMP_NOTICE, getDoc, keep } from '../../lib/content';
 
 const p = await getDoc('ministryPage');
 const site = (Astro.site?.toString() || '').replace(/\/$/, '');
@@ -27,7 +27,7 @@ const jsonLd = [
         <div class="measure">
           <p class="eyebrow">{p.eyebrow}</p>
           <h1>{p.h1}</h1>
-          <p class="lead">{p.directAnswer}</p>
+          <p class="lead">{keep(p.directAnswer)}</p>
           <div class="btn-row"><a class="btn btn-buy" href="/speaking/">Invite Daniel to preach</a><a class="btn btn-line" href="/bible-study/">Study the Bible</a></div>
         </div>
       </div>
@@ -64,7 +64,7 @@ const jsonLd = [
     <section class="section tint" aria-labelledby="faq-h">
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">About the ministry</h2></div>
-        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{keep(f.answer)}</p></details>))}</div>
       </div>
     </section>
   </main>

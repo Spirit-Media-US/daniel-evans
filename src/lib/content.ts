@@ -67,6 +67,10 @@ export const GROUPS: Record<string, string> = {
 	money: 'Money and business',
 };
 
+/** Keep "501(c)(3)" on one line: browsers may break it between ")(" (measured at 390 px on /give/). */
+export function keep(t: string) {
+	return String(t || '').replace(/501\(c\)\(3\)/g, '501⁠(c)⁠(3)');
+}
 export function img(source: any, w: number, q = 78) {
 	return urlFor(source).width(w).format('webp').quality(q).url();
 }
