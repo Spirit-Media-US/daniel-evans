@@ -1,0 +1,62 @@
+---
+// Fasting hub: /fasting/. Target terms (scope 5c): prayer and fasting; spiritual fasting.
+// Copy: Sanity fastingPage "hub", from Daniel's own fasting pages (build-notes/fasting-pages.json).
+// Testimonies and the old fasting archive stay out (do-not-use list; Kevin 80j).
+import Layout from '../../layouts/Layout.astro';
+import { getFastingPage } from '../../lib/content';
+
+const p = await getFastingPage('hub');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/fasting/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription, about: { '@type': 'Thing', name: 'Prayer and fasting' }, author: { '@id': `${site}/#person` },
+		mainEntity: { '@type': 'ItemList', numberOfItems: p.cards.length, itemListElement: p.cards.map((c: any, i: number) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${site}${c.href}` })) } },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Fasting', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Fasting</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Start here</p><h2 id="start-h">Daniel's teaching on fasting</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {p.sections.map((sec: any, i: number) => (
+      <section class={`section ${i % 2 ? '' : 'tint'}`} aria-labelledby={`s${i}`}>
+        <div class="wrap measure">
+          <h2 id={`s${i}`}>{sec.heading}</h2>
+          {(sec.paragraphs || []).map((x: string) => <p>{x}</p>)}
+          {sec.items && <ol class="ladder">{sec.items.map((x: string) => <li>{x}</li>)}</ol>}
+          {sec.quote && <blockquote class="quote">{sec.quote}<cite>{sec.quoteBy}</cite></blockquote>}
+        </div>
+      </section>
+    ))}
+
+    <section class="section signup" aria-labelledby="next-h">
+      <div class="wrap grid-2">
+        <div><h2 id="next-h">Fast with a plan</h2><p>Daniel's guides walk you through 3, 21 or 40 days. He also teaches on prayer and fasting for churches and groups.</p></div>
+        <div class="btn-row" style="align-self:center"><a class="btn btn-buy" href="/books/prayer-and-fasting-guides/">Prayer and fasting guides</a><a class="btn btn-line" style="color:#fff" href="/speaking/">Invite Daniel to speak</a></div>
+      </div>
+    </section>
+  </main>
+</Layout>

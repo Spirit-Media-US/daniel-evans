@@ -65,3 +65,50 @@ export const title = defineType({
 		defineField({ name: 'noindexAtLaunch', title: 'Keep noindex at launch (thin page: no own source yet)', type: 'boolean' }),
 	],
 });
+
+// Fasting section: /fasting/ (key "hub"), /fasting/what-is-biblical-fasting/,
+// /fasting/how-to-fast/ and /fasting/faq/. Copy is Daniel's own teaching from his
+// old-site fasting pages; Scripture quoted in KJV. No prices, no outside links.
+export const fastingPage = defineType({
+	name: 'fastingPage',
+	title: 'Fasting pages',
+	type: 'document',
+	fields: [
+		defineField({ name: 'key', type: 'string', options: { list: ['hub', 'what-is-biblical-fasting', 'how-to-fast', 'faq'] }, validation: (r) => r.required() }),
+		defineField({ name: 'path', type: 'string', readOnly: true }),
+		defineField({ name: 'term', title: 'Target search term', type: 'string' }),
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening (first two sentences)', type: 'text', rows: 3 }),
+		defineField({ name: 'intro', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'heading', type: 'string' },
+				{ name: 'paragraphs', type: 'array', of: [{ type: 'text', rows: 3 }] },
+				{ name: 'items', type: 'array', of: [{ type: 'text', rows: 2 }] },
+				{ name: 'quote', type: 'text', rows: 2 },
+				{ name: 'quoteBy', type: 'string' },
+			] }],
+		}),
+		defineField({
+			name: 'steps',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'name', type: 'string' }, { name: 'text', type: 'array', of: [{ type: 'text', rows: 3 }] }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'short', title: 'Short answer', type: 'text', rows: 2 }, { name: 'detail', type: 'text', rows: 5 }] }],
+		}),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({ name: 'next', type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'label', type: 'string' }] }),
+	],
+});

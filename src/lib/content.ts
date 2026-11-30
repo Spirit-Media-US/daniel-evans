@@ -44,6 +44,10 @@ export async function getEditions() {
 export async function getTitles() {
 	return sanityClient.fetch(`*[_type == "title"] | order(order asc)`);
 }
+/** Fasting section pages (Sanity `fastingPage`), keyed hub | what-is-biblical-fasting | how-to-fast | faq. */
+export async function getFastingPage(key: string) {
+	return sanityClient.fetch(`*[_type == "fastingPage" && key == $key][0]`, { key });
+}
 export const GROUPS: Record<string, string> = {
 	fasting: 'Prayer and fasting guides',
 	giving: 'Extraordinary Giving',

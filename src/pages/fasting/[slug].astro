@@ -1,0 +1,115 @@
+---
+// Fasting pages: /fasting/what-is-biblical-fasting/ (Article), /fasting/how-to-fast/ (HowTo)
+// and /fasting/faq/ (FAQPage: Daniel's own 23 questions, short answer first, then his detail).
+// Copy: Sanity fastingPage, from Daniel's old-site What-is / How-to / FAQ pages
+// (build-notes/fasting-pages.json; gates in content-seed.py). Scripture quoted in KJV.
+import Layout from '../../layouts/Layout.astro';
+import { getFastingPage } from '../../lib/content';
+
+export function getStaticPaths() {
+	return ['what-is-biblical-fasting', 'how-to-fast', 'faq'].map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const p = await getFastingPage(slug);
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/fasting/${slug}/`;
+const person = { '@id': `${site}/#person` };
+const crumbName = slug === 'faq' ? 'Fasting questions' : p.h1.replace(/\?$/, '');
+const others = [
+	{ href: '/fasting/what-is-biblical-fasting/', title: 'What is biblical fasting?', small: 'Meaning and examples' },
+	{ href: '/fasting/how-to-fast/', title: 'How to fast', small: 'Five steps' },
+	{ href: '/fasting/faq/', title: 'Fasting questions', small: '23 answers' },
+	{ href: '/books/prayer-and-fasting-guides/', title: 'Prayer and fasting guides', small: '3, 21 and 40 days' },
+].filter((o) => o.href !== `/fasting/${slug}/`);
+
+const main: any =
+	slug === 'faq'
+		? { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#faq`, url, name: p.h1, author: person,
+			mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: `${f.short} ${f.detail}` } })) }
+		: slug === 'how-to-fast'
+			? { '@context': 'https://schema.org', '@type': 'HowTo', '@id': `${url}#howto`, url, name: p.h1, description: p.directAnswer, author: person,
+				step: p.steps.map((s: any, i: number) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text.join(' '), url: `${url}#step-${i + 1}` })) }
+			: { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, url, headline: p.h1, description: p.metaDescription, author: person, publisher: person,
+				about: { '@type': 'Thing', name: 'Biblical fasting' }, mainEntityOfPage: url, inLanguage: 'en-US' };
+const jsonLd = [
+	main,
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Fasting', item: `${site}/fasting/` },
+		{ '@type': 'ListItem', position: 3, name: crumbName, item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} ogType="article" jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/fasting/">Fasting</a></li><li aria-current="page">{crumbName}</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+          <p class="byline">By Daniel W. Evans</p>
+        </div>
+      </div>
+    </section>
+
+    {slug === 'faq' && (
+      <>
+        <section class="section" aria-labelledby="qlist-h">
+          <div class="wrap measure">
+            <p>{p.intro}</p>
+            <h2 id="qlist-h">The questions</h2>
+            <ol class="q-index">{p.faqs.map((f: any, i: number) => <li><a href={`#q${i + 1}`}>{f.question}</a></li>)}</ol>
+          </div>
+        </section>
+        <section class="section tint" aria-label="Answers">
+          <div class="wrap measure qa">
+            {p.faqs.map((f: any, i: number) => (
+              <article class="qa-item" id={`q${i + 1}`}>
+                <h2>{f.question}</h2>
+                <p class="short"><strong>{f.short}</strong></p>
+                <p>{f.detail}</p>
+                <p class="back"><a href="#qlist-h">Back to the questions</a></p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </>
+    )}
+
+    {slug === 'how-to-fast' && (
+      <section class="section" aria-labelledby="steps-h">
+        <div class="wrap measure">
+          <h2 id="steps-h">Five steps to a biblical fast</h2>
+          <ol class="steps">
+            {p.steps.map((s: any, i: number) => (
+              <li id={`step-${i + 1}`}><span class="num" aria-hidden="true">{i + 1}</span><div><h3>{s.name}</h3>{s.text.map((x: string) => <p>{x}</p>)}</div></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    {(p.sections || []).map((sec: any, i: number) => (
+      <section class={`section ${(i + (slug === 'how-to-fast' ? 1 : 0)) % 2 ? '' : 'tint'}`} aria-labelledby={`s${i}`}>
+        <div class="wrap measure">
+          <h2 id={`s${i}`}>{sec.heading}</h2>
+          {(sec.paragraphs || []).map((x: string) => <p>{x}</p>)}
+          {sec.items && <ul class="ticks">{sec.items.map((x: string) => <li>{x}</li>)}</ul>}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="wrap">
+        {p.next && <p class="next-link"><a class="btn btn-buy" href={p.next.href}>{p.next.label}</a></p>}
+        <div class="section-head"><p class="eyebrow">More on fasting</p><h2 id="more-h">Keep reading</h2></div>
+        <ul class="rel-list">
+          {others.map((o) => (<li><a class="rel" href={o.href}><span><b>{o.title}</b><small>{o.small}</small></span></a></li>))}
+        </ul>
+        <p style="margin-top:20px"><a href="/fasting/">Prayer and fasting: start here</a> &middot; <a href="/about/">About Daniel</a></p>
+      </div>
+    </section>
+  </main>
+</Layout>
