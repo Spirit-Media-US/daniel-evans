@@ -202,6 +202,47 @@ export const articlesHub = defineType({
 	],
 });
 
+// Ministry: /ministry/ (singleton). Body verbatim from Daniel's Who We Are, What We Do and
+// Mission Statement pages; seed build-notes/ministry-page.json. Edit text here only with Daniel's OK.
+export const ministryPage = defineType({
+	name: 'ministryPage',
+	title: 'Ministry page',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening (first two sentences)', type: 'text', rows: 3 }),
+		defineField({
+			name: 'sections',
+			type: 'array',
+			of: [{ type: 'object', fields: [
+				{ name: 'heading', type: 'string' },
+				{ name: 'blocks', type: 'array', of: [{ type: 'object', fields: [
+					{ name: 'type', type: 'string', options: { list: ['paras', 'verse'] } },
+					{ name: 'paras', type: 'array', of: [{ type: 'text', rows: 3 }] },
+					{ name: 'ref', type: 'string' },
+					{ name: 'version', type: 'string' },
+					{ name: 'text', type: 'text', rows: 3 },
+				] }] },
+			] }],
+		}),
+		defineField({ name: 'words', type: 'number', readOnly: true }),
+		defineField({ name: 'notices', type: 'array', of: [{ type: 'string' }], readOnly: true }),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Business: /business/ (singleton). From Daniel's Kingdom Business, General Information,
 // Coaching (his lines only) and businessman pages; seed build-notes/business-page.json.
 export const businessPage = defineType({

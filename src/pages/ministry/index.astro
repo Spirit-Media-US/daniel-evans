@@ -1,0 +1,71 @@
+---
+// Ministry: /ministry/. No measured target term (scope 5c: pending), so the page leads with the
+// ministry's own name. Body verbatim from Daniel's Who We Are, What We Do and Mission Statement pages
+// (Sanity ministryPage; build-notes/ministry-page.json). AMP quotes carry the Lockman credit line.
+// Out: testimonies, ACTION in Washington and its pictures (archive), missions partners, give/partner.
+import Layout from '../../layouts/Layout.astro';
+import { AMP_NOTICE, getDoc } from '../../lib/content';
+
+const p = await getDoc('ministryPage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/ministry/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription,
+		about: { '@type': 'NGO', '@id': `${url}#ministry`, name: 'Daniel Evans Ministries', legalName: 'Divine Touch, Inc.', nonprofitStatus: 'Nonprofit501c3', foundingDate: '1982', founder: { '@id': `${site}/#person` }, url } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Ministry', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Ministry</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+          <div class="btn-row"><a class="btn btn-buy" href="/speaking/">Invite Daniel to preach</a><a class="btn btn-line" href="/bible-study/">Study the Bible</a></div>
+        </div>
+      </div>
+    </section>
+
+    {p.sections.map((sec: any, i: number) => (
+      <section class={`section ${i % 2 ? '' : 'tint'}`} aria-labelledby={`s${i}`}>
+        <div class="wrap measure article-body">
+          <h2 id={`s${i}`}>{sec.heading}</h2>
+          {i === 0 && <p class="source-note">In Daniel's own words, from his ministry's earlier pages.</p>}
+          {sec.blocks.map((b: any) =>
+            b.type === 'verse' ? (
+              <ul class="scriptures"><li><b>{b.ref} ({b.version})</b><span>{b.text}</span></li></ul>
+            ) : (
+              b.paras.map((x: string) => <p>{x}</p>)
+            )
+          )}
+          {i === p.sections.length - 1 && p.notices?.includes('AMP') && <p class="notice">{AMP_NOTICE}</p>}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Go further</p><h2 id="more-h">Teaching from the ministry</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">About the ministry</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>
