@@ -1,0 +1,67 @@
+---
+// Give: /give/. DRAFT that TAKES NO GIFTS: no button, no form, no payment link, no processor or
+// account, no DonateAction in schema. Kevin's no-billable rule + Daniel question 4 (keep donations?
+// which account?). Copy: Sanity givePage (build-notes/give-page.json), Daniel's lines verbatim.
+import Layout from '../../layouts/Layout.astro';
+import { getDoc } from '../../lib/content';
+
+const p = await getDoc('givePage');
+const site = (Astro.site?.toString() || '').replace(/\/$/, '');
+const url = `${site}/give/`;
+const jsonLd = [
+	{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: p.h1, url, description: p.metaDescription,
+		about: { '@type': 'NGO', '@id': `${site}/ministry/#ministry`, name: 'Daniel Evans Ministries', legalName: 'Divine Touch, Inc.', nonprofitStatus: 'Nonprofit501c3' } },
+	{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+	{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Give', item: url },
+	] },
+];
+---
+<Layout title={p.seoTitle} description={p.metaDescription} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero on-ink" style="min-height:0">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Give</li></ol></nav>
+        <div class="measure">
+          <p class="eyebrow">{p.eyebrow}</p>
+          <h1>{p.h1}</h1>
+          <p class="lead">{p.directAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-h">
+      <div class="wrap measure">
+        <div class="card in-short"><h2 id="status-h">{p.status.heading}</h2><p>{p.status.text}</p></div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="why-h">
+      <div class="wrap measure article-body">
+        <h2 id="why-h">Why Daniel gives</h2>
+        {p.quotes.map((q: any) => <blockquote class="quote">{q.text}<cite>Daniel W. Evans</cite></blockquote>)}
+        <h2>What gifts support</h2>
+        {p.supports.map((s: any) => <p>{s.text}</p>)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Read and pray</p><h2 id="more-h">Giving, in Daniel's words</h2></div>
+        <ul class="grid-4 fast-cards">
+          {p.cards.map((c: any) => (
+            <li><a class="card fast-card" href={c.href}><b>{c.title}</b><span>{c.text}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Giving questions</h2></div>
+        <div class="faq">{p.faqs.map((f: any) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}</div>
+      </div>
+    </section>
+  </main>
+</Layout>

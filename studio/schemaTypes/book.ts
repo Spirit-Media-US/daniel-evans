@@ -202,6 +202,34 @@ export const articlesHub = defineType({
 	],
 });
 
+// Give: /give/ (singleton), DRAFT. Seed build-notes/give-page.json. No payment service, link, form or
+// button may be added here without Kevin's approval (no-billable rule) and Daniel's answer (question 4).
+export const givePage = defineType({
+	name: 'givePage',
+	title: 'Give page (draft, takes no gifts)',
+	type: 'document',
+	fields: [
+		defineField({ name: 'seoTitle', title: 'SEO title', type: 'string' }),
+		defineField({ name: 'metaDescription', title: 'Meta description (140-165 characters)', type: 'text', rows: 2 }),
+		defineField({ name: 'eyebrow', type: 'string' }),
+		defineField({ name: 'h1', title: 'Page heading (H1)', type: 'string' }),
+		defineField({ name: 'directAnswer', title: 'Opening', type: 'text', rows: 3 }),
+		defineField({ name: 'status', type: 'object', fields: [{ name: 'heading', type: 'string' }, { name: 'text', type: 'text', rows: 3 }] }),
+		defineField({ name: 'quotes', title: "Daniel's words (verbatim)", type: 'array', of: [{ type: 'object', fields: [{ name: 'text', type: 'text', rows: 3 }] }] }),
+		defineField({ name: 'supports', title: 'What gifts support (verbatim)', type: 'array', of: [{ type: 'object', fields: [{ name: 'text', type: 'text', rows: 3 }] }] }),
+		defineField({
+			name: 'cards',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'href', type: 'string' }, { name: 'title', type: 'string' }, { name: 'text', type: 'text', rows: 2 }] }],
+		}),
+		defineField({
+			name: 'faqs',
+			type: 'array',
+			of: [{ type: 'object', fields: [{ name: 'question', type: 'string' }, { name: 'answer', type: 'text', rows: 3 }] }],
+		}),
+	],
+});
+
 // Contact: /contact/ (singleton). Seed build-notes/contact-page.json. Never put an email or postal
 // address here. The form is a disabled preview in the page template: it stores and sends nothing.
 export const contactPage = defineType({
