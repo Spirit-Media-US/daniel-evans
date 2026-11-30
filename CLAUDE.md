@@ -34,6 +34,7 @@ This site: Daniel W. Evans | Repo: github.com/Spirit-Media-US/daniel-evans | Dom
 | 22 titles not in the SMP store (guides, Extraordinary Giving set, leadership, Time Coin, 3 Steps) | `title` (no price, no buy link until Kevin 80a/80c; type-only covers until image rights clear) |
 | Books hub + fasting hub intros and FAQs | `siteSettings` (booksIntro, fastingIntro, fastingFaqs) |
 | Fasting section: /fasting/, /fasting/what-is-biblical-fasting/, /fasting/how-to-fast/, /fasting/faq/ (23 Q&A) | `fastingPage` (seed: build-notes/fasting-pages.json; `ONLY=fastingPage` pushes just these) |
+| Business page /business/ (kingdom business; resources named, not linked) | `businessPage` (seed: build-notes/business-page.json; `ONLY=businessPage`) |
 | Nav, footer, layout, JSON-LD | static |
 
 ## Status — 2026-11-30
